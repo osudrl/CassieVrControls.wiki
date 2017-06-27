@@ -9,7 +9,7 @@ Webpage Tutorials:
 
 * [raywenderlich.com](https://www.raywenderlich.com/149239/htc-vive-tutorial-unity)
 
-##Troubleshooting Resources
+## Troubleshooting Resources
 
 Failing to load controller models into unity error:
 
