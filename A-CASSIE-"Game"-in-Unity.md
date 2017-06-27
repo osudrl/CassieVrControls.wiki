@@ -12,7 +12,7 @@ Video Tutorials:
 
 # Problems Troubleshooted
 
-## Controller models don't show up in Unity game **[SOLVED]**
+## Controller models don't show up in Unity game *[SOLVED]*
 
 * Error Text: *"Failed to load IVRRenderModels interface version IVRRenderModels_005"*
 * Supposedly solved on [steam forums](https://steamcommunity.com/app/358720/discussions/0/357286663674402763/) with [this script replacement](https://onedrive.live.com/?authkey=%21AFZ3fXxpGE3lX0Y&v=TextFileEditor&id=B9202A93C3266FE3%21269733&cid=B9202A93C3266FE3&parId=B9202A93C3266FE3%21269732)
