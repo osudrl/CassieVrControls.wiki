@@ -1,4 +1,4 @@
-Video Tutorials:
+Video Tutorials for setting up SteamVR with Unity:
 
 * [Setup and Button Events](https://www.youtube.com/watch?v=LZTctk19sx8)
 * [Using VRTK](https://www.youtube.com/watch?v=tyFV9oBReqg)
