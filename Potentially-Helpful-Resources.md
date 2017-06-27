@@ -1,7 +1,13 @@
-Video Tutorials for setting up SteamVR with Unity:
+# Tutorials for setting up SteamVR with Unity
+
+Video Tutorials: 
 
 * [Setup and Button Events](https://www.youtube.com/watch?v=LZTctk19sx8)
 * [Using VRTK](https://www.youtube.com/watch?v=tyFV9oBReqg)
+
+Webpage Tutorials:
+
+* [raywenderlich.com](https://www.raywenderlich.com/149239/htc-vive-tutorial-unity)
 
 Failing to load controller models into unity error:
 
