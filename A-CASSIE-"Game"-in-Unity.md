@@ -26,4 +26,4 @@ The solution that worked for me was to **use Unity 5.5.4 rather than 5.6.2**.  T
 If the problem is solved, or the project isn't experiencing this problem, the controllers will be visible in the Unity world:
 ![Unity when it's not having this issue](http://i.imgur.com/5Ljcomg.png)
 
-### TLDR: Use Unity 5.5.4 rather than a newer version.
+### TLDR: **Use Unity 5.5.4** rather than a newer version.
