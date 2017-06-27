@@ -1,4 +1,4 @@
-# Tutorials for setting up SteamVR with Unity
+## Tutorials for setting up SteamVR with Unity
 
 Video Tutorials: 
 
@@ -8,6 +8,8 @@ Video Tutorials:
 Webpage Tutorials:
 
 * [raywenderlich.com](https://www.raywenderlich.com/149239/htc-vive-tutorial-unity)
+
+##Troubleshooting Resources
 
 Failing to load controller models into unity error:
 
