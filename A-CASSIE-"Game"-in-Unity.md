@@ -7,7 +7,7 @@ Webpage Tutorials:
 Video Tutorials: 
 
 * [Setup and Button Events](https://www.youtube.com/watch?v=LZTctk19sx8)
-* ~~[Using VRTK](https://www.youtube.com/watch?v=tyFV9oBReqg)~~
+* ~[Using VRTK](https://www.youtube.com/watch?v=tyFV9oBReqg)~
 
 
 ## Troubleshooting Resources
