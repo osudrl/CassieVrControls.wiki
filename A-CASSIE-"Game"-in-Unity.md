@@ -1,6 +1,6 @@
 # Getting Started
 
-I followed [this tutorial](https://www.raywenderlich.com/149239/htc-vive-tutorial-unity) and had no problems getting unity and SteamVR set up, after I uninstalled the newest version of unity and installed Unity 5.5.4 instead [see here](##*[SOLVED]* Controller models don't show up in Unity game). 
+I followed [this tutorial](https://www.raywenderlich.com/149239/htc-vive-tutorial-unity) and had no problems getting unity and SteamVR set up, after I uninstalled the newest version of unity and installed Unity 5.5.4 instead [see here](##*[SOLVED]*-Controller-models-don't-show-up-in Unity-game). 
 
 
 Webpage Tutorials:
