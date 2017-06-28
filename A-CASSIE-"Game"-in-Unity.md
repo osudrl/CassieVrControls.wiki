@@ -1,6 +1,25 @@
 # Getting Started
 
-I followed [this tutorial](https://www.raywenderlich.com/149239/htc-vive-tutorial-unity) and had no problems getting unity and SteamVR set up, after I uninstalled the newest version of unity and installed Unity 5.5.4 instead (see below).  If the webpage tutorial is too confusing or long, [this video](https://www.youtube.com/watch?v=LZTctk19sx8 "Setup and Button Events") may work better.
+## Setting Up The Vive
+
+### Base Stations
+
+According to SteamVR software, the base stations need to be mounted with the following guidelines:
+
+* Not more than 16 feet apart
+* Above 6.5 feet off the ground
+* Need to face each other somewhat
+* Pointed 30-45 degrees towards the floor
+
+Note that each base station needs power and that the power cords are not very long
+
+### The Headset and Driver Software
+
+### SteamVR software
+
+
+
+I followed [this tutorial](https://www.raywenderlich.com/149239/htc-vive-tutorial-unity) and had no problems getting unity and SteamVR set up, after I uninstalled the newest version of unity and installed [Unity 5.5.4](https://unity3d.com/get-unity/download/archive) instead (see below).  If the webpage tutorial is too confusing or long, [this video](https://www.youtube.com/watch?v=LZTctk19sx8 "Setup and Button Events") may work better.
 
 # Problems Troubleshooted
 
