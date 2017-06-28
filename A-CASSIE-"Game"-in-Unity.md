@@ -4,14 +4,14 @@
 
 ### Base Stations
 
-According to SteamVR software, the base stations need to be mounted with the following guidelines:
+According to SteamVR software and the [Pre-Installation guide](https://support.steampowered.com/kb_article.php?ref=2001-UXCM-4439), the base stations need to be mounted with the following guidelines:
 
 * Not more than 16 feet apart
 * Above 6.5 feet off the ground
 * Need to face each other somewhat
 * Pointed 30-45 degrees towards the floor
 
-Note that each base station needs power and that the power cords are not very long
+Note that each base station needs power and that the power cords are not very long.
 
 ### The Headset and Driver Software
 
