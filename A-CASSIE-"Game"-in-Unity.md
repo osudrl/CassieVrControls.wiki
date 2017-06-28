@@ -15,9 +15,18 @@ Note that each base station needs power and that the power cords are not very lo
 
 ### SteamVR software
 
-So far, the only way I have gotten Vive development to work is through the SteamVR software downloadable through the steam web store for free.  Install steam [here](http://store.steampowered.com/about/) ~and subscribe to the SteamVR software through its store page~.
+So far, the only way I have gotten Vive development to work is through the SteamVR software downloadable through the steam web store for free.  Install steam [here](http://store.steampowered.com/about/) and download SteamVR.
+
+### Setup for Development
+
+Although there seems to be a traditional SDK for download on the [HTC website](https://developer.viveport.com/us/develop_portal/), so far I found that the easiest way to get started developing for the Vive is to use Unity.
 
 I followed [this tutorial](https://www.raywenderlich.com/149239/htc-vive-tutorial-unity) and had no problems getting unity and SteamVR set up, after I uninstalled the newest version of unity and installed [Unity 5.5.4](https://unity3d.com/unity/whats-new/unity-5.5.4) from the [Unity Archive](https://unity3d.com/get-unity/download/archive) instead (see below).  If the webpage tutorial is too confusing or long, [this video](https://www.youtube.com/watch?v=LZTctk19sx8 "Setup and Button Events") may work better.
+
+The tutorial goes through some simple VR game staples such as:
+* Grabbing objects with the triggers
+* Shooting lasers from the tips of the controllers
+* Teleportation around the room
 
 # Problems Troubleshooted
 
