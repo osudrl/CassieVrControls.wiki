@@ -1,6 +1,6 @@
 # Unity's SteamVR plugin
 
-Work in Unity is [documented here](https://github.com/flipturnapps/CassieVrControls/wiki/A-CASSIE-%22Game%22-in-Unity)
+Work in Unity is [documented here](https://github.com/flipturnapps/CassieVrControls/wiki/A-CASSIE-%22Game%22-in-Unity).
 
 # Using Valve's OpenVR library 
 
