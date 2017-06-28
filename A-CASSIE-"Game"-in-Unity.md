@@ -1,6 +1,6 @@
 # Getting Started
 
-I followed [this tutorial](https://www.raywenderlich.com/149239/htc-vive-tutorial-unity) and had no problems getting unity and SteamVR set up, after I uninstalled the newest version of unity and installed Unity 5.5.4 instead [see here](##[SOLVED]-Controller-models-don't-show-up-in Unity-game). 
+I followed [this tutorial](https://www.raywenderlich.com/149239/htc-vive-tutorial-unity) and had no problems getting unity and SteamVR set up, after I uninstalled the newest version of unity and installed Unity 5.5.4 instead [see here](##Version-Issue). 
 
 
 Webpage Tutorials:
@@ -15,7 +15,9 @@ Video Tutorials:
 
 # Problems Troubleshooted
 
-## [SOLVED] Controller models don't show up in Unity game
+## Version Issue
+
+*[SOLVED]* Controller models don't show up in Unity game
 
 This issue is when you load into your unity scene and start playing the game in VR, but **the controllers don't show up in VR space**. At first, I blamed this problem on the following error message I kept getting when either loading the SteamVR plugin or launching the game in VR.  Unsure what the error message really refers to, but here are some resources that have helped other people in fixing it.
 
