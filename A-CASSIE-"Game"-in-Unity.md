@@ -28,6 +28,8 @@ The tutorial goes through some simple VR game staples such as:
 * Shooting lasers from the tips of the controllers
 * Teleportation around the room
 
+Even if grabbing objects and lasers aren't applicable, the first three sections (Getting Started, Setting up SteamVR, Handling Input) get a working VR project started quickly.
+
 # Problems Troubleshooted
 
 ## *[SOLVED]* Controller models don't show up in Unity game
