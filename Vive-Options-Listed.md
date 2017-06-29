@@ -6,7 +6,7 @@ Work in Unity is [documented here](https://github.com/flipturnapps/CassieVrContr
 
 Valve has an [openvr github project](https://github.com/ValveSoftware/openvr) that might be different than using SteamVR (see discussion [here](https://github.com/ValveSoftware/openvr/issues/291)).  This is most likely the next possibility that will be developed.
 
-Work so far on this possibility has been documented [here](https://github.com/flipturnapps/CassieVrControls/wiki/Interfacing-with-OpenVR).
+Work so far on this possibility has been [documented here](https://github.com/flipturnapps/CassieVrControls/wiki/Interfacing-with-OpenVR).
 
 ## Using an IR sensor and math
 
