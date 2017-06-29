@@ -13,3 +13,7 @@ As shown in [this github project](https://github.com/ashtuchkin/vive-diy-positio
 # Using a python OpenVR library
 
 This hasn't been much looked into, but a [github repo](https://github.com/cmbruns/pyopenvr) supposedly interfaces with the Vive and is discussed [here on reddit](https://www.reddit.com/r/Vive/comments/4iy1fr/new_python_bindings_for_vive_openvr_developer_sdk/).
+
+# Steam VR Tracking
+
+This [webpage](https://partner.steamgames.com/vrtracking/) seems to be outdated but might be a resource for some tracking-only implementations.
