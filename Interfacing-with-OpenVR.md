@@ -10,7 +10,7 @@ Resources:
 * [Another GitHub issue](https://github.com/ValveSoftware/openvr/issues/232) where the person who opened the issue followed the same guide I was following and had the same issue.
 * [This huge thread](https://github.com/ValveSoftware/openvr/issues/213) discusses the development and testing of SteamVR on linux.
 * [This Github user](https://github.com/ChristophHaag) forked the openvr sdk to get it to work for Linux a few months ago and may be a resource to reach out to.
-* [This article] references the [OSVR project](https://github.com/OSVR/SteamVR-OSVR) which might be an alternative to using the OpenVR SDK.
+* [This article](http://www.vronlinux.com/articles/collabora-is-analyzing-vives-lighthouse-signals.26) references the [OSVR project](https://github.com/OSVR/SteamVR-OSVR) which might be an alternative to using the OpenVR SDK.
 * Steam's [SteamVR-for-Linux](https://github.com/ValveSoftware/SteamVR-for-Linux) readme.
 * MuJoCo's VR simulation is introduced in [this thread](http://www.mujoco.org/forum/index.php?threads/mjvive-cpp-with-mujoco-1-50-and-openvr-1-0-7.3451/#post-3935) with [source code here](http://www.mujoco.org/book/source/mjvive.cpp) to provide an example of a successful implementation of the OpenVR library.
 
