@@ -8,6 +8,7 @@ Resources:
 * [An external tool called vrui](http://www.vronlinux.com/articles/quake-iii-arena-maps-in-vr-under-linux-with-vive-vrui.38)
 * [This Github user](https://github.com/ChristophHaag) forked the openvr sdk to get it to work for Linux a few months ago and may be a resource to reach out to.
 * [A Github issue](https://github.com/ValveSoftware/openvr/issues/10) on the openvr repository about troubleshooting the hellovr demo for Linux.
+* Another GitHub
 
 
 
