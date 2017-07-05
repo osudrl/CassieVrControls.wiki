@@ -16,6 +16,14 @@ Valve released a linux-specific [documentation page](https://github.com/ValveSof
 * Steam's [SteamVR-for-Linux](https://github.com/ValveSoftware/SteamVR-for-Linux) readme.
 * MuJoCo's VR simulation is introduced in [this thread](http://www.mujoco.org/forum/index.php?threads/mjvive-cpp-with-mujoco-1-50-and-openvr-1-0-7.3451/#post-3935) with [source code here](http://www.mujoco.org/book/source/mjvive.cpp) to provide an example of a successful implementation of the OpenVR library.
 
+## Interfacing with OpenVR on Windows
+
+These two examples in addition to the OpenVR github samples and the mujoco example can help with trying to interface with OpenVR on Windows.
+
+https://github.com/Omnifinity/OpenVR-Tracking-Example
+
+https://github.com/JamesBear/directx11_hellovr
+
 ## VRUI
 
 [An external tool called vrui](http://www.vronlinux.com/articles/quake-iii-arena-maps-in-vr-under-linux-with-vive-vrui.38) may be an alternative way to interface with OpenVR and this may be set up with [this guide](http://doc-ok.org/?p=1508).
