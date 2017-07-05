@@ -14,6 +14,9 @@ Potentially Helpful Resources:
 * Steam's [SteamVR-for-Linux](https://github.com/ValveSoftware/SteamVR-for-Linux) readme.
 * MuJoCo's VR simulation is introduced in [this thread](http://www.mujoco.org/forum/index.php?threads/mjvive-cpp-with-mujoco-1-50-and-openvr-1-0-7.3451/#post-3935) with [source code here](http://www.mujoco.org/book/source/mjvive.cpp) to provide an example of a successful implementation of the OpenVR library.
 
+## Using a python OpenVR library
+
+This hasn't been much looked into, but a [github repo](https://github.com/cmbruns/pyopenvr) supposedly interfaces with the Vive and is discussed [here on reddit](https://www.reddit.com/r/Vive/comments/4iy1fr/new_python_bindings_for_vive_openvr_developer_sdk/).
 
 ## Problems and Troubleshooting
 
