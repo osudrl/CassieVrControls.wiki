@@ -6,7 +6,8 @@ So far, work has been to interface with [Valve's OpenVR API](https://github.com/
 
 Valve released a linux-specific [documentation page](https://github.com/ValveSoftware/SteamVR-for-Linux) about their VR on Linux.  
 
-Potentially Helpful Resources:
+### Potentially Helpful Resources
+
 * [This reddit user](https://www.reddit.com/r/Vive/comments/674jyv/the_vive_works_in_linux/)  found a way to get his Vive working on Linux.
 * [A Github issue](https://github.com/ValveSoftware/openvr/issues/10) on the openvr repository about troubleshooting the hellovr demo for Linux.
 * [Another GitHub issue](https://github.com/ValveSoftware/openvr/issues/232) where the person who opened the issue followed the same guide I was following and had the same issue.
