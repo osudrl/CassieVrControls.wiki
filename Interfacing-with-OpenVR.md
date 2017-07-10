@@ -8,10 +8,9 @@ One way to harness the power of Vive tracking is to use [Valve's OpenVR API](htt
 
 [This example](https://github.com/Omnifinity/OpenVR-Tracking-Example) sets up the basic framework for working with OpenVR by tracking the HMD and the controllers in 3D space and printing the coordinates to the terminal.  As of now, the original project only compiles in Windows, but [this fork](https://github.com/flipturnapps/OpenVR-Tracking-Example) of the repository compiles and runs cross-platform on both Windows and Linux.  Follow the instructions in its [readme file](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/master/README.md) for instructions in building the example from source and for troubleshooting.
 
-<img src="http://i.imgur.com/AUSndW8.png" width="300">
-   
-   
-<img src="http://i.imgur.com/QcLUkPC.png" width="300">
+<img src="http://i.imgur.com/AUSndW8.png" width="400">
+<br></br>
+<img src="http://i.imgur.com/QcLUkPC.png" width="400">
 
 
 Because of bugs with SteamVR on Linux, room setup cannot be run properly and therefore the coordinates that get outputted from the tracking example are very strange.
