@@ -49,13 +49,21 @@ It is unclear why developers have been choosing to go through some of the follow
 
 # Problems and Troubleshooting
 
+## SteamVR's preferred graphics card
 One of the most difficult problems with attempting to run VR on Linux is SteamVR using the integrated graphics over the high-performance card.  There is a [tutorial](http://ubuntuhandbook.org/index.php/2016/04/switch-intel-nvidia-graphics-ubuntu-16-04/) to get Ubuntu systems to switch to a Nvidia GPU with the proper drivers.
 
-However, even after switching the preferred graphics card, SteamVR fails to initialize and had crashed on every boot attempt.
-![Linux SteamVR crash](http://i.imgur.com/nfNqr2Q.png)
+However, even after switching the preferred graphics card, SteamVR failed to initialize and had crashed on every boot attempt.
+<img src="http://i.imgur.com/nfNqr2Q.png" width="400">
+
+
+My eventual fix for this issue was to upgrade the system's GPU.  After putting a decent NVIDIA GPU in the tower, SteamVR would boot with no issue.
+
+
+## OpenVR error messages
 
 For SteamVR-specific error messages,
 ```
 Unable to init VR runtime: Reason (###)
 ```
 a few of these problems have been solved and documented on my [OpenVR-Tracking-Example fork](https://github.com/flipturnapps/OpenVR-Tracking-Example) on its [readme file](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/master/README.md).
+
