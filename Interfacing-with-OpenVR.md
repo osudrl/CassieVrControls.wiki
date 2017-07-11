@@ -53,6 +53,8 @@ It is unclear why developers have been choosing to go through some of the follow
 One of the most difficult problems with attempting to run VR on Linux is SteamVR using the integrated graphics over the high-performance card.  There is a [tutorial](http://ubuntuhandbook.org/index.php/2016/04/switch-intel-nvidia-graphics-ubuntu-16-04/) to get Ubuntu systems to switch to a Nvidia GPU with the proper drivers.
 
 However, even after switching the preferred graphics card, SteamVR failed to initialize and had crashed on every boot attempt.
+
+
 <img src="http://i.imgur.com/nfNqr2Q.png" width="400">
 
 
