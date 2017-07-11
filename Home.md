@@ -3,7 +3,7 @@
 The HTC Vive can be used to track and control the walking robot CASSIE.  While controlling a CASSIE game or demo is a feature expected to be implemented in the future,
 the main focus right now is to use the HTC Vive coupled with the SteamVR software to track the position of the robot in the real world.  
 
-# Tracking Data in 3D
+# Tracking
 
 ## Unity's SteamVR plugin
 
