@@ -12,10 +12,6 @@ One way to harness the power of Vive tracking is to use [Valve's OpenVR API](htt
 <img src="http://i.imgur.com/QcLUkPC.png" width="400">
 
 
-Because of bugs with SteamVR on Linux, room setup cannot be run properly and therefore the coordinates that get outputted from the tracking example are very strange.
-Hopefully SteamVR's room setup will be patched soon and this will no longer be an issue.
-
-
 ### Supplemental troubleshooting resources
 * [Guide](https://www.gamingonlinux.com/articles/first-steps-with-openvr-and-the-vive-on-linux.7229) to openvr on linux.
 * [Another GitHub issue](https://github.com/ValveSoftware/openvr/issues/232) where the person who opened the issue followed the same guide I was following and had the same issue.
