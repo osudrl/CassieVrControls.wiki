@@ -40,5 +40,5 @@ SteamVR running after pressing Play.  Base stations and controllers are disconne
 This is what SteamVR should look like when functioning properly with everything connected:
 <img src="http://i.imgur.com/J9sEumj.png" width="400">
 
-
+3. If there are any problems or OpenVR error messages, see the [troubleshooting guide](https://github.com/flipturnapps/CassieVrControls/wiki/Troubleshooting).
 
