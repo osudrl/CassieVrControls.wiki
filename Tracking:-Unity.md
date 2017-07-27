@@ -1,25 +1,6 @@
 # Getting Started
 
-## Setting Up The Vive
-
-### Base Stations
-
-According to SteamVR software and the [pre-installation guide](https://support.steampowered.com/kb_article.php?ref=2001-UXCM-4439), the base stations need to be mounted with the following guidelines:
-
-* Not more than 16 feet apart
-* Above 6.5 feet off the ground
-* Need to face each other somewhat
-* Pointed 30-45 degrees towards the floor
-
-Note that each base station needs power and that the power cords are not very long.
-
-### SteamVR software
-
-So far, the only way I have gotten Vive development to work is through the SteamVR software downloadable through the steam web store for free.  Install steam [here](http://store.steampowered.com/about/) and download SteamVR.
-
-### Setup for Development
-
-Although there seems to be a traditional SDK for download on the [HTC website](https://developer.viveport.com/us/develop_portal/), so far I found that the easiest way to get started developing for the Vive is to use Unity.
+## Setup for Development
 
 **I followed [this tutorial](https://www.raywenderlich.com/149239/htc-vive-tutorial-unity) and had no problems** getting unity and SteamVR set up, after I uninstalled the newest version of unity and installed [Unity 5.5.4](https://unity3d.com/unity/whats-new/unity-5.5.4) from the [Unity Archive](https://unity3d.com/get-unity/download/archive) instead (see the reason in the last section below). 
 
