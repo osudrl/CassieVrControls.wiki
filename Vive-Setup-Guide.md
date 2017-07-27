@@ -1,6 +1,23 @@
 # Vive Setup Guide
 
-## Vive Setup for Linux
+## Hardware Setup
+
+### Base Stations
+
+According to SteamVR software and the [pre-installation guide](https://support.steampowered.com/kb_article.php?ref=2001-UXCM-4439), the base stations need to be mounted with the following guidelines:
+
+* Not more than 16 feet apart
+* Above 6.5 feet off the ground
+* Need to face each other somewhat
+* Pointed 30-45 degrees towards the floor
+
+Note that each base station needs power and that the power cords are not very long.
+
+### Link Box Connection
+
+Power the link box and plug the USB and the HDMI into the computer.
+
+## Software Setup: Linux
 
 1. Install proper Nvidia development graphics driver and other required packages
 
@@ -18,7 +35,6 @@ sudo apt install steam libudev-dev libvulkan-dev libsdl2-dev libglfw3-dev
 ```
 
 2. Update/Login to Steam and install SteamVR
-
 
 
 Steam Login Prompt: <br></br>
