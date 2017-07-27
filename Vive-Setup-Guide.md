@@ -15,7 +15,7 @@ sudo apt update
 
 # The "<num>" represents the number of the most recent Nvidia driver. 
 # At the time of this being written, nvidia-384-dev packages was installed.
-sudo apt install nvidia-\<num\>-dev
+sudo apt install nvidia-<num>-dev
 
 sudo apt install steam libudev-dev libvulkan-dev libsdl2-dev libglfw3-dev
 
