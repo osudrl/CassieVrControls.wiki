@@ -25,6 +25,7 @@ sudo apt install steam libudev-dev libvulkan-dev libsdl2-dev libglfw3-dev
 
 
 Steam Login Prompt
+
 <img src="http://i.imgur.com/wexptoG.png" width="400"> 
 
 Go to Library and switch listing from games to VR
