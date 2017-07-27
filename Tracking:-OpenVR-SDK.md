@@ -1,12 +1,17 @@
 # Introduction
 
-One way to harness the power of Vive tracking is to use [Valve's OpenVR API](https://github.com/ValveSoftware/openvr) which is a C/C++ library that allows the developer to interface with SteamVR (which is how the HTC Vive interacts with the operating system).  However, there isn't just one way to interface with OpenVR.  This page goes through the progress made in working with OpenVR.
+One way to use Vive tracking is [Valve's OpenVR API](https://github.com/ValveSoftware/openvr): a C/C++/C# library that allows the developer to interface with SteamVR.  However, there isn't just one way to interface with OpenVR.  This page goes through the progress made in working with OpenVR.
 
-# Resources and Research
+## Quick Links
+
+* [My Tracking Example Repo](https://github.com/flipturnapps/OpenVR-Tracking-Example)
+* [openvr API](https://github.com/ValveSoftware/openvr)
+* [openvr C++ header](https://github.com/ValveSoftware/openvr/blob/master/headers/openvr.h)
+* [Valve's openvr wiki](https://github.com/ValveSoftware/openvr/wiki)
 
 ## Interfacing with the Valve's [OpenVR](https://github.com/ValveSoftware/openvr) API directly in C++
 
-[This example](https://github.com/Omnifinity/OpenVR-Tracking-Example) sets up the basic framework for working with OpenVR by tracking the HMD and the controllers in 3D space and printing the coordinates to the terminal.  As of now, the original project only compiles in Windows, but **[this fork](https://github.com/flipturnapps/OpenVR-Tracking-Example)** of the repository compiles and runs cross-platform on both Windows and Linux.  Follow the instructions in its [readme file](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/master/README.md) for instructions in building the example from source and for troubleshooting.
+[This example](https://github.com/flipturnapps/OpenVR-Tracking-Example) sets up the basic framework for working with OpenVR and runs cross-platform on both Windows and Linux.  Follow the instructions in its [readme file](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/master/README.md) for instructions in building the example from source and for troubleshooting.
 
 <img src="http://i.imgur.com/AUSndW8.png" width="400">
 <img src="http://i.imgur.com/QcLUkPC.png" width="400">
@@ -29,39 +34,6 @@ The following pyopenvr issue threads were helpful in getting both pyopenvr and V
 * [Link:](https://github.com/cmbruns/pyopenvr/issues/5) getting both openvr and the python wrapper working on Linux.
 
 
-
-## OpenVR wrappers
-
-It is unclear why developers have been choosing to go through some of the following OpenVR wrappers, but maybe getting them to work with SteamVR is easier than working with OpenVR directly.  These options haven't really been explored yet, but if nothing else is working, it may be worth trying these resources.
-
-#### VRUI
-
-[An external tool called vrui](http://www.vronlinux.com/articles/quake-iii-arena-maps-in-vr-under-linux-with-vive-vrui.38) may be an alternative way to interface with OpenVR and this may be set up with [this guide](http://doc-ok.org/?p=1508).
-
-#### OSVR
-
-[This article](http://www.vronlinux.com/articles/collabora-is-analyzing-vives-lighthouse-signals.26) references the [OSVR project](https://github.com/OSVR/SteamVR-OSVR) which might be an alternative to using the OpenVR SDK.
-
-
 # Problems and Troubleshooting
 
-## SteamVR's preferred graphics card
-One of the most difficult problems with attempting to run VR on Linux is SteamVR using the integrated graphics over the high-performance card.  There is a [tutorial](http://ubuntuhandbook.org/index.php/2016/04/switch-intel-nvidia-graphics-ubuntu-16-04/) to get Ubuntu systems to switch to a Nvidia GPU with the proper drivers.
-
-However, even after setting the default to the preferred graphics card, SteamVR failed to initialize and had crashed on every boot attempt.
-
-
-<img src="http://i.imgur.com/nfNqr2Q.png" width="400">
-
-
-My eventual fix for this issue was to upgrade the system's GPU.  After putting a decent NVIDIA GPU in the tower, SteamVR would boot with no issue.
-
-
-## OpenVR error messages
-
-For SteamVR-specific error messages,
-```
-Unable to init VR runtime: Reason (###)
-```
-a few of these problems have been solved and documented on my [OpenVR-Tracking-Example fork](https://github.com/flipturnapps/OpenVR-Tracking-Example) on its [readme file](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/master/README.md).
-
+See the [Vive troubleshooting guide](https://github.com/flipturnapps/CassieVrConrols/wiki/Vive-Troubleshooting) in this wiki.

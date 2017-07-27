@@ -32,6 +32,10 @@ Even if grabbing objects and lasers aren't applicable, the first three sections 
 
 # Problems Troubleshooted
 
+
+For non-Unity specific solutions to Vive issues, see the [Vive troubleshooting guide](https://github.com/flipturnapps/CassieVrConrols/wiki/Vive-Troubleshooting) in this wiki.
+
+
 ## *[SOLVED]* Controller models don't show up in Unity game
 
 This issue is when you load into your unity scene and start playing the game in VR, but **the controllers don't show up in VR space**. At first, I blamed this problem on the following error message (*"Failed to load IVRRenderModels interface version IVRRenderModels_005"*) that I kept getting when either loading the SteamVR plugin or launching the game in VR. 
@@ -43,11 +47,4 @@ If the problem is solved, or the project isn't experiencing this problem, the co
 
 ### TLDR: Use Unity 5.5.4 rather than a newer version.
 
-## Problems like "Compositor not starting properly"
 
-When first starting, I had a lot of issues with the SteamVR software crashing on startup due to problems with the compositor starting properly.  After about a day of troubleshooting, I this issue went away when I changed a setting in my Nvidia Control Panel to globally prefer using my Nvidia high performance card over my integrated graphics card.
-
-I changed the following setting from "Auto Select" to "High-performance graphics":
-![Choosing Nvidia card](http://i.imgur.com/0lQSaEQ.png)
-
-I'm not confident that changing that setting was the change that fixed the problem, but as well as I know issues and crashes where the error message complains about the "Compositor" mean that SteamVR is trying to use the wrong graphics card on the PC.
