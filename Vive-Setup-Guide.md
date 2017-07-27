@@ -23,9 +23,8 @@ sudo apt install steam libudev-dev libvulkan-dev libsdl2-dev libglfw3-dev
 
 2. Update/Login to Steam and install SteamVR
 
-<img src="http://i.imgur.com/wexptoG.png" width="400">
-<img src="http://i.imgur.com/RwhGdJj.png" width="400">
-<img src="http://i.imgur.com/3PMLnKL.png" width="400">
+<img src="http://i.imgur.com/wexptoG.png" width="400"> 
+<img src="http://i.imgur.com/RwhGdJj.png" width="600"> <img src="http://i.imgur.com/3PMLnKL.png" width="600">
 
 
 
