@@ -40,5 +40,11 @@ SteamVR running after pressing Play.  Base stations and controllers are disconne
 This is what SteamVR should look like when functioning properly with everything connected:
 <img src="http://i.imgur.com/J9sEumj.png" width="400">
 
-3. If there are any problems or OpenVR error messages, see the [troubleshooting guide](https://github.com/flipturnapps/CassieVrControls/wiki/Troubleshooting).
+
+3. (Optional) Test the installation of SteamVR and OpenVR with the [OpenVR Tracking Example project](https://github.com/flipturnapps/OpenVR-Tracking-Example).
+
+* Clone Valve's [OpenVR](https://github.com/ValveSoftware/openvr) repository.
+* Follow the instructions on the [project's](https://github.com/flipturnapps/OpenVR-Tracking-Example) [README](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/master/README.md) file.
+
+4. If there are any problems or OpenVR error messages, see the [troubleshooting guide](https://github.com/flipturnapps/CassieVrControls/wiki/Troubleshooting).
 
