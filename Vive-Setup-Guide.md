@@ -25,7 +25,7 @@ sudo apt install steam libudev-dev libvulkan-dev libsdl2-dev libglfw3-dev
 
 
 
-Steam Login Prompt
+Steam Login Prompt <br></br>
 <img src="http://i.imgur.com/wexptoG.png" width="400"> 
 
 
