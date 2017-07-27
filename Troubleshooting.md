@@ -37,8 +37,13 @@ Creating this link fixed the above problem for me, but according to an [askubunt
 Run the following commands in order, and try after each line to run the tracking example to test if the problem has been fixed:
 
 ```shell
+# ./build/track won't run, "Unable to init VR runtime: vrclient Shared Lib Not Found (102)"
 sudo apt install libudev-dev libvulkan-dev libsdl2-dev libglfw3-dev
+
+# ./build/track won't run, "Unable to init VR runtime: vrclient Shared Lib Not Found (102)"
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$HOME/.local/share/Steam/steamapps/common/SteamVR/bin/linux64:$HOME/.local/share/Steam/steamapps/common/tools/bin/linux64:.
+
+# ./build/track won't run, "Unable to init VR runtime: vrclient Shared Lib Not Found (102)"
 sudo ln -s /lib/x86_64-linux-gnu/libudev.so.1 /lib/x86_64-linux-gnu/libudev.so.0
 ```
 
