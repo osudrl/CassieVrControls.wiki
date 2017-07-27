@@ -1,10 +1,6 @@
 # Vive Setup Guide
 
-# Vive Setup for Windows
-
-TODO write Windows setup instructions
-
-# Vive Setup for Linux
+## Vive Setup for Linux
 
 1. Install proper Nvidia development graphics driver and other required packages
 
@@ -25,29 +21,24 @@ sudo apt install steam libudev-dev libvulkan-dev libsdl2-dev libglfw3-dev
 
 
 
-Steam Login Prompt <br></br>
+Steam Login Prompt: <br></br>
 <img src="http://i.imgur.com/wexptoG.png" width="400"> 
 
 
-Go to Library and switch listing from games to VR
+Go to Library and switch listing from games to VR:
 <img src="http://i.imgur.com/RwhGdJj.png" width="400"> 
 
 
-SteamVR should be an option under Tools
+SteamVR should be an option under Tools:
 <img src="http://i.imgur.com/3PMLnKL.png" width="400">
 
 
-SteamVR running after pressing Play.  Base stations and controllers are disconnected.
+SteamVR running after pressing Play.  Base stations and controllers are disconnected:
 <img src="http://i.imgur.com/w7hQe0Q.png" width="400">
 
 
-This is what SteamVR should look like when functioning properly with everything connected.
+This is what SteamVR should look like when functioning properly with everything connected:
 <img src="http://i.imgur.com/J9sEumj.png" width="400">
-
-
-
-
-
 
 
 
