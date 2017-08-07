@@ -5,8 +5,8 @@ One way to use Vive tracking is [Valve's OpenVR API](https://github.com/ValveSof
 ## Quick Links
 
 * [My Tracking Example Repo](https://github.com/flipturnapps/OpenVR-Tracking-Example)
-* [openvr API](https://github.com/ValveSoftware/openvr)
-* [openvr C++ header](https://github.com/ValveSoftware/openvr/blob/master/headers/openvr.h)
+* [openvr SDK](https://github.com/ValveSoftware/openvr)
+* [openvr.h](https://github.com/ValveSoftware/openvr/blob/master/headers/openvr.h)
 * [Valve's openvr wiki](https://github.com/ValveSoftware/openvr/wiki)
 
 ## Interfacing with the Valve's [OpenVR](https://github.com/ValveSoftware/openvr) API directly in C++
