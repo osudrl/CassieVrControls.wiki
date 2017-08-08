@@ -20,7 +20,12 @@ The setup process is covered in detail in the
 
 # Essential VR Namespace Calls
 
-## Namespace and Include
+For each vr method that is in this section, there will be 
+* One or more code snippets showing how to make that call
+* An explaination of how that method/action performs
+* A link to the action being used in the context of my [OpenVR Tracking Example](https://github.com/flipturnapps/OpenVR-Tracking-Example)
+
+## Header setup: Namespace and Include statements
 
 ### Namespace
 When interfacing with OpenVR in an application like the following steps details, it is best to include `using namespace vr` towards the top of the module's header file.
@@ -44,7 +49,14 @@ using namespace vr;
 IVRSystem* vr_pointer = NULL;
 
 ```
-## VR Init
+
+The same thing is done in the 
+[first few lines](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/4bf864da6de4d2d55880a1496a867f998aad4057/LighthouseTracking.h#L5-L9)
+ of Lighthousetracking.h in the 
+[OpenVR Tracking Example](https://github.com/flipturnapps/OpenVR-Tracking-Example)
+ that I have been working on.
+
+## Init
 
 Before the VRSystem can be used, the system first needs to be initialized.  The following snippet will initialize the VR System and check/print any errors that occur.
 ```c++
@@ -66,12 +78,15 @@ VR_Init takes two arguments, the first is an error pointer and the second is the
 
 In the `VRInit` line, `vr_pointer` is declared as a global variable in the header file for use throughout the application.
 
-## VR Shutdown
+The VRInit call is can be found in Lighthousetracking.cpp's constructor 
+[here](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/4bf864da6de4d2d55880a1496a867f998aad4057/LighthouseTracking.cpp#L27-L51).
+
+## Shutdown
 
 Technically, the only thing thats needed to shutdown the VR system/application is calling `VR_Shutdown()`, but in a larger application, this small function may be more helpful.
 
 ```c++
-Shutdown() 
+void Shutdown() 
 {
 	if (vr_pointer != NULL)
 	{
@@ -81,4 +96,80 @@ Shutdown()
 }
 ```
 
+Shutdown is performed by the Lighthousetracking [destructor](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/4bf864da6de4d2d55880a1496a867f998aad4057/LighthouseTracking.cpp#L6-L15) in the tracking example.
+
+## Processsing Generic VR Events
+
+Polling for VR events allows the application to test/output important events such as
+
+* The user shutting down the SteamVR tool
+* Button presses/releases
+* The SteamVR menu being opened
+* The connection/disconnection of controllers/other devices.
+
+Polling for a VR event is done with `VR_System()->PollNextEvent(event_pointer, size of event)` and will not block the thread until there is a VR event to process.
+
+If there is no VR event to process, `PollNextEvent()` returns `false` and the thread can continue to do other things.
+
+An example method to poll VR events is shown below.  Assume that `RunProcedure()` is called by a while loop somewhere else in the code so that the method is called and can check for VREvents as often as possible.
+
+```c++
+void RunProcedure() 
+{
+	VREvent_t event;
+	if(vr_pointer->PollNextEvent(&event, sizeof(event)))
+	{
+		//Process the VREvent
+	}
+	//Output tracking data or do other things
+}
+```
+Where `//Process the VREvent` could be a `switch` block
+
+```c++
+switch(event.eventType)
+{
+	case VREvent_TrackedDeviceActivated:
+		printf("EVENT (OpenVR) Device : %d attache\n", event.trackedDeviceIndex);
+	break;
+
+	//and so on, can test for any amount of vr events
+
+	default:
+		printf("EVENT--(OpenVR) Event: %d\n", event.eventType); 
+}
+```
+
+The some common VR events to test for include:
+* VREvent_ttTrackedDeviceActivated
+* VREvent_tTrackedDeviceDeactivated
+* VREvent_tTrackedDeviceUpdated
+* VREvent_tDashboardActivated
+* VREvent_DashboardDeactivated
+* VREvent_ChaperoneDataHasChanged
+* VREvent_ChaperoneSettingsHaveChanged
+* VREvent_ChaperoneUniverseHasChanged
+* VREvent_ApplicationTransitionStarted
+* VREvent_ApplicationTransitionNewAppStarted
+* VREvent_TrackedDeviceUserInteractionStarted
+* VREvent_TrackedDeviceRoleChanged
+
+While these common shutdown VR events should trigger some sort of internal shutdown and release of memory in the application:
+* VREvent_Quit
+* VREvent_ProcessQuit
+* VREvent_QuitAborted_UserPrompt
+* VREvent_QuitAcknowledged
+
+To see the complete list of VREvents see the 
+[VREvent section](https://github.com/ValveSoftware/openvr/blob/5d0574bf6473130d25dd296ad30206ccd148590b/headers/openvr.h#L451-L593)
+ of the
+[openvr header](https://github.com/ValveSoftware/openvr/blob/master/headers/openvr.h).
+
+In the tracking example, the
+[RunProcedure](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/4bf864da6de4d2d55880a1496a867f998aad4057/LighthouseTracking.cpp#L62-L82) 
+method polls for events and calls 
+[ProcessVREvent](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/4bf864da6de4d2d55880a1496a867f998aad4057/LighthouseTracking.cpp#L84-L177) 
+to print the event data and determine if the application needs to shutdown (returns `false`).
+
+## Button Events
 
