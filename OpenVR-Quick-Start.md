@@ -22,11 +22,16 @@ The setup process is covered in detail in the
 
 ## Namespace and Include
 
+### Namespace
 When interfacing with OpenVR in an application like the following steps details, it is best to include `using namespace vr` towards the top of the module's header file.
 
 Without the "namespace" line, all VR calls and references need to be preceded by `vr::`.  `VR_Init` becomes `vr::VR_Init` and `EVRInitError` becomes `vr::EVRInitError`.  The rest of this guide asssumes you are using the vr namespace.
 
-The openvr header needs to be included for any VR functions to work.  I have had succcess including "headers/openvr.h" instead of just "openvr.h" because then only the path to the root of the openvr repository clone needs to be provided to compile the final product.  More on linking and referencing openvr in the "Compiling and Linking with OpenVR" section of this guide.
+### Include Statement
+
+The openvr header needs to be included for any VR functions to work.  I have had succcess including **"headers/openvr.h"** instead of just **"openvr.h"** because then only the path to the root of the openvr repository clone needs to be provided to compile the final product.  More on linking and referencing openvr in the "Compiling and Linking with OpenVR" section of this guide.
+
+### TLDR
 
 If you are unsure what to include and what your header file should look like at this point in the guide, copy the following snippet and move on.
 
@@ -37,6 +42,7 @@ using namespace vr;
 
 //You may want to put the global variables in a class, or just leave them here.
 IVRSystem* vr_pointer = NULL;
+
 ```
 ## VR Init
 
