@@ -186,12 +186,14 @@ There are two important properties of VREvents when processesing button events:
 Unless the deviceIds of the controllers are stored in a variable somewhere in your program (like is done in the tracking example), it needs to be determined if it was on the left or right controller that the button was pressed.
 
 ```c++
-ETrackedDeviceClass trackedDeviceClass = vr_pointer->GetTrackedDeviceClass(event.trackedDeviceIndex);
+ETrackedDeviceClass trackedDeviceClass = 
+	vr_pointer->GetTrackedDeviceClass(event.trackedDeviceIndex);
 if(trackedDeviceClass != ETrackedDeviceClass::TrackedDeviceClass_Controller) {
 	return; //this is a placeholder, but there isn't a controller 
-	   //involved so the following lines should be skipped
+	   //involved so the rest of the snippet should be skipped
 }
-ETrackedControllerRole role = vr_pointer->GetControllerRoleForTrackedDeviceIndex(event.trackedDeviceIndex);
+ETrackedControllerRole role = 
+	vr_pointer->GetControllerRoleForTrackedDeviceIndex(event.trackedDeviceIndex);
 if (role == TrackedControllerRole_Invalid)
 	// The controller is probably not visible to a base station.
 else if (role == TrackedControllerRole_LeftHand)
