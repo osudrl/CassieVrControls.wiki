@@ -52,8 +52,8 @@ Next, [Steam](http://store.steampowered.com/about/) needs to be installed.
 
 ![Steam download](https://drive.google.com/uc?export=download&id=0B9PdoAmuZj5RTkhXZlFpVkRKU00)
 
-[Skip](https://github.com/flipturnapps/CassieVrControls/wiki/Vive-Setup-Guide#install-steamvr-both-windows-and-linux) 
-the Linux Software setup.
+[Goto](https://github.com/flipturnapps/CassieVrControls/wiki/Vive-Setup-Guide#install-steamvr-both-windows-and-linux) 
+the SteamVR installation step.
 
 ### Software Setup: Linux (on Ubuntu)
 
