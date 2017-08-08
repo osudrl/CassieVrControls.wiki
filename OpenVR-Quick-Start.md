@@ -56,7 +56,7 @@ The same thing is done in the
 [OpenVR Tracking Example](https://github.com/flipturnapps/OpenVR-Tracking-Example)
  that I have been working on.
 
-## Init
+## Initialization
 
 Before the VRSystem can be used, the system first needs to be initialized.  The following snippet will initialize the VR System and check/print any errors that occur.
 ```c++
@@ -78,8 +78,7 @@ VR_Init takes two arguments, the first is an error pointer and the second is the
 
 In the `VRInit` line, `vr_pointer` is declared as a global variable in the header file for use throughout the application.
 
-The VRInit call is can be found in Lighthousetracking.cpp's constructor 
-[here](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/4bf864da6de4d2d55880a1496a867f998aad4057/LighthouseTracking.cpp#L27-L51).
+The VRInit call is can be found in Lighthousetracking.cpp's [constructor](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/4bf864da6de4d2d55880a1496a867f998aad4057/LighthouseTracking.cpp#L27-L51).
 
 ## Shutdown
 
@@ -141,10 +140,10 @@ switch(event.eventType)
 ```
 
 The some common VR events to test for include:
-* VREvent_ttTrackedDeviceActivated
-* VREvent_tTrackedDeviceDeactivated
-* VREvent_tTrackedDeviceUpdated
-* VREvent_tDashboardActivated
+* VREvent_TrackedDeviceActivated
+* VREvent_TrackedDeviceDeactivated
+* VREvent_TrackedDeviceUpdated
+* VREvent_DashboardActivated
 * VREvent_DashboardDeactivated
 * VREvent_ChaperoneDataHasChanged
 * VREvent_ChaperoneSettingsHaveChanged
@@ -172,4 +171,13 @@ method polls for events and calls
 to print the event data and determine if the application needs to shutdown (returns `false`).
 
 ## Button Events
+The button events are:
+* `VREvent_ButtonPress `   (200)
+* `VREvent_ButtonUnpress`  (201)
+* `VREvent_ButtonTouch`    (202)
+* `VREvent_ButtonUntouch`  (203)
+
+There are two important properties of VREvents when processesing button events:
+* `event.trackedDeviceIndex` provides the 
+
 
