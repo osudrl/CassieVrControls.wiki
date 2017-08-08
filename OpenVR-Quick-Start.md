@@ -193,7 +193,7 @@ if(trackedDeviceClass != ETrackedDeviceClass::TrackedDeviceClass_Controller) {
 	   //involved so the rest of the snippet should be skipped
 }
 ETrackedControllerRole role = 
-	vr_pointer->GetControllerRoleForTrackedDeviceIndex(event.trackedDeviceIndex);
+   vr_pointer->GetControllerRoleForTrackedDeviceIndex(event.trackedDeviceIndex);
 if (role == TrackedControllerRole_Invalid)
 	// The controller is probably not visible to a base station.
 else if (role == TrackedControllerRole_LeftHand)
