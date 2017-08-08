@@ -4,7 +4,7 @@ This is a guide for setting up the HTC Vive's hardware and software to integrate
 
 ## Hardware Setup
 
-### Base Stations
+### Base Stations (aka Lighthouses)
 
 According to SteamVR software and the [pre-installation guide](https://support.steampowered.com/kb_article.php?ref=2001-UXCM-4439), the base stations need to be mounted with the following guidelines:
 
@@ -13,7 +13,11 @@ According to SteamVR software and the [pre-installation guide](https://support.s
 * Need to face each other somewhat
 * Pointed 30-45 degrees towards the floor
 
-Note that each base station needs power and that the power cords are not very long.
+<img src="https://drive.google.com/uc?export=download&id=0B9PdoAmuZj5RWUhiT1BFR1E0Mzg" width="400"> 
+
+<img src="https://drive.google.com/uc?export=download&id=0B9PdoAmuZj5RTVFBcS1KVFV6RFE" width="400"> 
+
+>Note: each base station needs power and that the power cords are not very long.
 
 ### Link Box Connection
 
@@ -67,7 +71,7 @@ git clone https://github.com/flipturnapps/OpenVR-Tracking-Example.git
 
 ### Install SteamVR (both Windows and Linux)
 
-SteamVR is only availible as a tool downloadable in the Steam desktop client.
+>SteamVR is only availible as a tool downloadable in the Steam desktop client.
 
 Steam Login Prompt: <br></br>
 <img src="http://i.imgur.com/wexptoG.png" width="400"> 
@@ -91,7 +95,7 @@ This is what SteamVR should look like when functioning properly with everything 
 
 ## (Optional) Test the installation and development environment
 
-Clone (if necessesary) and follow the instructions on the [project's](https://github.com/flipturnapps/OpenVR-Tracking-Example) [README](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/master/README.md) file.
+Clone the [tracking example repo](https://github.com/flipturnapps/OpenVR-Tracking-Example) (if necessesary) and follow the instructions on the [project's README](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/master/README.md) file.
 
 ## Troubleshooting
 
