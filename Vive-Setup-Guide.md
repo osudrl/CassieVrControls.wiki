@@ -1,9 +1,9 @@
 This is a guide for setting up the HTC Vive's hardware and software to integrate with SteamVR.  By the end of the guide, you should have a working development environment on either Windows or Linux as testable by the 
-[testing step](https://github.com/flipturnapps/CassieVrControls/wiki/Vive-Setup-Guide#optional-test-the-installation-and-development-environment),
+[testing step](https://github.com/flipturnapps/CassieVrControls/wiki/Vive-Setup-Guide#optional-test-the-installation-and-development-environment).
 
-For complete Quick Start guide on actual Vive development, see 
+>For complete Quick Start guide on actual Vive development, see 
 [OpenVR Quick Start](https://github.com/flipturnapps/CassieVrControls/wiki/OpenVR-Quick-Start)
- after completing this hardware/software setup guide.
+ **after completing this hardware/software setup guide**.
 
 ## Hardware Setup
 
@@ -55,7 +55,7 @@ Next, [Steam](http://store.steampowered.com/about/) needs to be installed.
 [Skip](https://github.com/flipturnapps/CassieVrControls/wiki/Vive-Setup-Guide#install-steamvr-both-windows-and-linux) 
 the Linux Software setup.
 
-### Software Setup: Linux
+### Software Setup: Linux (on Ubuntu)
 
 Install proper Nvidia development graphics driver and other required packages
 
@@ -65,9 +65,10 @@ sudo add-repository ppa:graphics-drivers
 sudo apt update
 
 # The "<num>" represents the number of the most recent Nvidia driver. 
-# At the time of this being written, nvidia-384-dev packages was installed.
+# At the time of this being written, the nvidia-384-dev package was installed.
 sudo apt install nvidia-<num>-dev
 
+# Install the other required packgages in aptitude
 sudo apt install steam libudev-dev libvulkan-dev libsdl2-dev libglfw3-dev
 
 # Navigate to the development folder
@@ -105,7 +106,7 @@ This is what SteamVR should look like when functioning properly with everything 
 
 ## (Optional) Test the installation and development environment
 
-Clone the [tracking example repo](https://github.com/flipturnapps/OpenVR-Tracking-Example) (if necessesary) and follow the instructions on the [project's README](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/master/README.md) file.
+Clone the [tracking example repo](https://github.com/flipturnapps/OpenVR-Tracking-Example) and follow the instructions on the [project's README](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/master/README.md) file.
 
 ![OpenVR track example](https://drive.google.com/uc?export=download&id=0B9PdoAmuZj5RZUJRX24wQmRhUGs)
 
