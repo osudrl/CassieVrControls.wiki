@@ -129,7 +129,8 @@ Where `//Process the VREvent` could be a `switch` block
 switch(event.eventType)
 {
 	case VREvent_TrackedDeviceActivated:
-		printf("EVENT (OpenVR) Device : %d attache\n", event.trackedDeviceIndex);
+		printf("EVENT (OpenVR) Device : %d attache\n", 
+			event.trackedDeviceIndex);
 	break;
 
 	//and so on, can test for any amount of vr events
