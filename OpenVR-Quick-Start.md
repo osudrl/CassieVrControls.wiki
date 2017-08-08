@@ -172,12 +172,13 @@ to print the event data and determine if the application needs to shutdown (retu
 
 ## Button Events
 The button events are:
-* `VREvent_ButtonPress `   (200)
-* `VREvent_ButtonUnpress`  (201)
-* `VREvent_ButtonTouch`    (202)
-* `VREvent_ButtonUntouch`  (203)
+* VREvent_ButtonPress    (200)
+* VREvent_ButtonUnpress  (201)
+* VREvent_ButtonTouch    (202)
+* VREvent_ButtonUntouch  (203)
 
 There are two important properties of VREvents when processesing button events:
-* `event.trackedDeviceIndex` provides the 
+* `event.trackedDeviceIndex` provides the index of the device that the event happened with (if applicable).  When processing button events, use the trackedDeviceIndex to confirm that the button event came from one of the controllers and also can be used to determine if it was the left or right hand controller.
+* `event.data.controller.button` can be used to test which button was pressed.
 
 
