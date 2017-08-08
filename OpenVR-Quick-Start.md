@@ -129,7 +129,7 @@ Where `//Process the VREvent` could be a `switch` block
 switch(event.eventType)
 {
 	case VREvent_TrackedDeviceActivated:
-		printf("EVENT (OpenVR) Device : %d attache\n", 
+		printf("EVENT (OpenVR) Device : %d attached\n", 
 			event.trackedDeviceIndex);
 	break;
 
@@ -172,19 +172,24 @@ method polls for events and calls
 to print the event data and determine if the application needs to shutdown (returns `false`).
 
 ## Button Events
+
+### The Button Event Types
 The button events are:
 * VREvent_ButtonPress    (200)
 * VREvent_ButtonUnpress  (201)
 * VREvent_ButtonTouch    (202)
 * VREvent_ButtonUntouch  (203)
 
+### Important Button Event Properties
 There are two important properties of VREvents when processesing button events:
 * `event.trackedDeviceIndex` provides the index of the device that the event happened with (if applicable).  When processing button events, use the trackedDeviceIndex to confirm that the button event came from one of the controllers and also can be used to determine **if it was the left or right hand controller**.
 * `event.data.controller.button` can be used to test **which button** was pressed.
 
 > The explainations of the above properties reference "presses" because it is easier to explain if pretending that every button event is a press, but the above properties are also used for all four types of button events (press, release, touch, untouch)
 
-Unless the deviceIds of the controllers are stored in a variable somewhere in your program (like is done in the tracking example), it needs to be determined if it was on the left or right controller that the button was pressed.
+### Left or Right?
+
+Unless the deviceIds of the controllers are stored in a variable somewhere in your program (like is done in the tracking example), it needs to be determined if it was on the **left or right controller** that the button was pressed.
 
 ```c++
 ETrackedDeviceClass trackedDeviceClass = 
@@ -203,6 +208,10 @@ else if (role == TrackedControllerRole_RightHand)
 	// Right hand
 }
 ```
+
+### Define the action
+
+
 
 
 
