@@ -1,4 +1,6 @@
-# Vive Setup Guide
+# Vive/SteamVR Setup Guide
+
+This is a guide for setting up the HTC Vive's hardware and software to integrate with SteamVR.  This is only the beginning of
 
 ## Hardware Setup
 
@@ -17,9 +19,17 @@ Note that each base station needs power and that the power cords are not very lo
 
 Power the link box and plug the USB and the HDMI into the computer.
 
-## Software Setup: Linux
+## Software Setup
 
-1. Install proper Nvidia development graphics driver and other required packages
+### Software Setup: Windows
+
+1. Update/Install proper game-ready Nvidia drivers from Nvidia's website.
+
+![https://drive.google.com/uc?export=download&id=0B9PdoAmuZj5RaUV2NkRvSlg2b28](NVidia driver selection)
+
+### Software Setup: Linux
+
+Install proper Nvidia development graphics driver and other required packages
 
 ```shell
 sudo apt purge nvidia*
@@ -32,10 +42,18 @@ sudo apt install nvidia-<num>-dev
 
 sudo apt install steam libudev-dev libvulkan-dev libsdl2-dev libglfw3-dev
 
+# Navigate to the development folder
+git clone https://github.com/ValveSoftware/openvr.git
+
+# (Optional) Clone the OpenVR Tracking Example Repository to
+#   test out the installation (or to use the tracking capabilities)
+git clone https://github.com/flipturnapps/OpenVR-Tracking-Example.git
+
 ```
 
-2. Update/Login to Steam and install SteamVR
+### Install SteamVR (both Windows and Linux)
 
+SteamVR is only availible as a tool downloadable in the Steam desktop client.
 
 Steam Login Prompt: <br></br>
 <img src="http://i.imgur.com/wexptoG.png" width="400"> 
@@ -57,10 +75,11 @@ This is what SteamVR should look like when functioning properly with everything 
 <img src="http://i.imgur.com/J9sEumj.png" width="400">
 
 
-3. (Optional) Test the installation of SteamVR and OpenVR with the [OpenVR Tracking Example project](https://github.com/flipturnapps/OpenVR-Tracking-Example).
+## (Optional) Test the installation and development environment
 
-* Clone Valve's [OpenVR](https://github.com/ValveSoftware/openvr) repository.
-* Follow the instructions on the [project's](https://github.com/flipturnapps/OpenVR-Tracking-Example) [README](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/master/README.md) file.
+Clone (if necessesary) and follow the instructions on the [project's](https://github.com/flipturnapps/OpenVR-Tracking-Example) [README](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/master/README.md) file.
 
-4. If there are any problems or OpenVR error messages, see the [troubleshooting guide](https://github.com/flipturnapps/CassieVrControls/wiki/Troubleshooting).
+## Troubleshooting
+
+If there are any problems or OpenVR error messages, particularly with development and installation on Linux, see the [troubleshooting guide](https://github.com/flipturnapps/CassieVrControls/wiki/Troubleshooting).
 

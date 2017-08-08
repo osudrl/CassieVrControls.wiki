@@ -11,7 +11,7 @@ My vive quick start guide for linux can be found [here](https://github.com/flipt
 
 Valve released the [OpenVR SDK](https://github.com/ValveSoftware/openvr) to allow development for the Vive in C/C++. 
 
-Work so far on using openvr is documented on [this wiki page](https://github.com/flipturnapps/CassieVrControls/wiki/Interfacing-with-OpenVR).
+Work so far on using openvr is documented on [this wiki page](https://github.com/flipturnapps/CassieVrControls/wiki/Interfacing-with-OpenVR) and mostly the [OpenVR tracking example repository](https://github.com/flipturnapps/OpenVR-Tracking-Example).
 
 ## Unity's SteamVR plugin
 
