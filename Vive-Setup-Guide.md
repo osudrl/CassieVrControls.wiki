@@ -29,7 +29,7 @@ Power the link box and plug the USB and the HDMI into the computer.
 
 On Windows, this is the best way to get up-to-date drivers for Nvidia graphics cards.  Select the correct card and version of windows from the dropdown menus and install the graphics driver.
 
-If your machine has two graphics cards, such as an Intel integrated graphics card for normal operations and a Nvidia high-performace card for rendering games/VR, the "Preferred graphics processor" may need to be changed in a Start Menu application called "Nvidia control panel" as explained in the first 
+>If your machine has two graphics cards, such as an Intel integrated graphics card for normal operations and a Nvidia high-performace card for rendering games/VR, the "Preferred graphics processor" may need to be changed in a Start Menu application called "Nvidia control panel" as explained in the first 
 [section](https://github.com/flipturnapps/CassieVrControls/wiki/Troubleshooting#problems-like-compositor-not-starting-properly) 
 of the 
 [VR Troubleshooting guide](https://github.com/flipturnapps/CassieVrControls/wiki/Troubleshooting).
