@@ -211,8 +211,68 @@ else if (role == TrackedControllerRole_RightHand)
 
 ### Define the action
 
+To determine what action should be taken, there are normally three pieces of information that are tested:
+* The **hand** of the controller (unless both controllers do the same thing)
+* The **button** that the event is referencing
+* What **event type** it is (press, release, touch, untouch)
 
+The **"hand"** test and the list of **event types** are above.  The buttons that the code can test for include:
+* k_EButton_ApplicationMenu
+* k_EButton_Grip
+* k_EButton_SteamVR_Touchpad
+* k_EButton_SteamVR_Trigger
 
+A full list of buttons that the button event code can test for can be found in the EVRButtonId enum [declaration](https://github.com/ValveSoftware/openvr/blob/5d0574bf6473130d25dd296ad30206ccd148590b/headers/openvr.h#L612-L638) in the openvr header.
 
+Organizing the action your code will take based on the button and event type could be organized like this:
 
+```c++
+switch( event.data.controller.button ) {
+	case k_EButton_Grip:
+		switch(event.eventType)	{
+			case VREvent_ButtonPress:			
+			break;
 
+			case VREvent_ButtonUnpress:			
+			break;
+		}
+	break;
+
+	case k_EButton_SteamVR_Trigger:  
+		switch(event.eventType) {
+			case VREvent_ButtonPress: 			
+			break;
+
+			case VREvent_ButtonUnpress:			
+			break;
+		}
+	break;
+
+	case k_EButton_SteamVR_Touchpad:
+		switch(event.eventType)	{
+			case VREvent_ButtonPress:			
+			break;
+
+			case VREvent_ButtonUnpress:			
+			break;
+
+			case VREvent_ButtonTouch:			
+			break;
+
+			case VREvent_ButtonUntouch:			
+			break;
+		}
+	break;
+
+	case k_EButton_ApplicationMenu:  
+		switch(event.eventType)	{
+			case VREvent_ButtonPress: 			
+			break;
+
+			case VREvent_ButtonUnpress:			
+			break;
+		}
+	break;
+}
+
+```
