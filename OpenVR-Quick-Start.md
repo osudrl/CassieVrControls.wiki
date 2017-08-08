@@ -216,13 +216,17 @@ To determine what action should be taken, there are normally three pieces of inf
 * The **button** that the event is referencing
 * What **event type** it is (press, release, touch, untouch)
 
-The **"hand"** test and the list of **event types** are above.  The buttons that the code can test for include:
+The **"hand"** test and the list of **event types** are above.  
+
+The buttons that can be tested for  include:
 * k_EButton_ApplicationMenu
 * k_EButton_Grip
 * k_EButton_SteamVR_Touchpad
 * k_EButton_SteamVR_Trigger
 
 A full list of buttons that the button event code can test for can be found in the EVRButtonId enum [declaration](https://github.com/ValveSoftware/openvr/blob/5d0574bf6473130d25dd296ad30206ccd148590b/headers/openvr.h#L612-L638) in the openvr header.
+
+![buttons diagram](https://drive.google.com/uc?export=download&id=0B9PdoAmuZj5RTnE1QXE2ZlFZd3c)
 
 Organizing the action your code will take based on the button and event type could be organized like this:
 
@@ -276,3 +280,8 @@ switch( event.data.controller.button ) {
 }
 
 ```
+
+The tracking example tests and executes on button events in the [dealWithButtonEvent method](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/4bf864da6de4d2d55880a1496a867f998aad4057/LighthouseTracking.cpp#L183-L275).  
+
+
+##
