@@ -23,9 +23,23 @@ Power the link box and plug the USB and the HDMI into the computer.
 
 ### Software Setup: Windows
 
-1. Update/Install proper game-ready Nvidia drivers from Nvidia's website.
+1. Update/Install proper game-ready Nvidia drivers from [Nvidia's download page](http://www.nvidia.com/Download/index.aspx).
 
 ![NVidia driver selection](https://drive.google.com/uc?export=download&id=0B9PdoAmuZj5RaUV2NkRvSlg2b28)
+
+On Windows, this is the best way to get up-to-date drivers for Nvidia graphics cards.  Select the correct card and version of windows from the dropdown menus and install the graphics driver.
+
+If your machine has two graphics cards, such as an Intel integrated graphics card for normal operations and a Nvidia high-performace card for rendering games/VR, the "Preferred graphics processor" may need to be changed in a Start Menu application called "Nvidia control panel" as explained in the first 
+[section](https://github.com/flipturnapps/CassieVrControls/wiki/Troubleshooting#problems-like-compositor-not-starting-properly) 
+of the 
+[VR Troubleshooting guide](https://github.com/flipturnapps/CassieVrControls/wiki/Troubleshooting).
+
+Next, [Steam](http://store.steampowered.com/about/) needs to be installed.
+
+![Steam download](https://drive.google.com/uc?export=download&id=0B9PdoAmuZj5RTkhXZlFpVkRKU00)
+
+[Skip](https://github.com/flipturnapps/CassieVrControls/wiki/Vive-Setup-Guide#install-steamvr-both-windows-and-linux) 
+the Linux Software setup.
 
 ### Software Setup: Linux
 
