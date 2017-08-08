@@ -25,7 +25,7 @@ Power the link box and plug the USB and the HDMI into the computer.
 
 1. Update/Install proper game-ready Nvidia drivers from Nvidia's website.
 
-![https://drive.google.com/uc?export=download&id=0B9PdoAmuZj5RaUV2NkRvSlg2b28](NVidia driver selection)
+![NVidia driver selection](https://drive.google.com/uc?export=download&id=0B9PdoAmuZj5RaUV2NkRvSlg2b28)
 
 ### Software Setup: Linux
 
