@@ -1,6 +1,9 @@
-# Vive/SteamVR Setup Guide
+This is a guide for setting up the HTC Vive's hardware and software to integrate with SteamVR.  By the end of the guide, you should have a working development environment on either Windows or Linux as testable by the 
+[testing step](https://github.com/flipturnapps/CassieVrControls/wiki/Vive-Setup-Guide#optional-test-the-installation-and-development-environment),
 
-This is a guide for setting up the HTC Vive's hardware and software to integrate with SteamVR.  This is only the beginning of
+For complete Quick Start guide on actual Vive development, see 
+[OpenVR Quick Start](https://github.com/flipturnapps/CassieVrControls/wiki/OpenVR-Quick-Start)
+ after completing this hardware/software setup guide.
 
 ## Hardware Setup
 
@@ -13,15 +16,22 @@ According to SteamVR software and the [pre-installation guide](https://support.s
 * Need to face each other somewhat
 * Pointed 30-45 degrees towards the floor
 
-<img src="https://drive.google.com/uc?export=download&id=0B9PdoAmuZj5RWUhiT1BFR1E0Mzg" width="400"> 
+This base station is mounted to a block of wood and only stands about 5 ft. above the floor.  It has been working for testing purposes, but starts having issues when someone stands in between the two lighthouses and blocks "optical sync" communication between the two.
 
 <img src="https://drive.google.com/uc?export=download&id=0B9PdoAmuZj5RTVFBcS1KVFV6RFE" width="400"> 
+
+
+<img src="https://drive.google.com/uc?export=download&id=0B9PdoAmuZj5RWUhiT1BFR1E0Mzg" width="400"> 
+
+<br></br>
 
 >Note: each base station needs power and that the power cords are not very long.
 
 ### Link Box Connection
 
 Power the link box and plug the USB and the HDMI into the computer.
+
+<img src="https://drive.google.com/uc?export=download&id=0B9PdoAmuZj5RdTc2VUFMcWV3Vzg" width="400"> 
 
 ## Software Setup
 
@@ -97,7 +107,14 @@ This is what SteamVR should look like when functioning properly with everything 
 
 Clone the [tracking example repo](https://github.com/flipturnapps/OpenVR-Tracking-Example) (if necessesary) and follow the instructions on the [project's README](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/master/README.md) file.
 
+![OpenVR track example](https://drive.google.com/uc?export=download&id=0B9PdoAmuZj5RZUJRX24wQmRhUGs)
+
 ## Troubleshooting
 
 If there are any problems or OpenVR error messages, particularly with development and installation on Linux, see the [troubleshooting guide](https://github.com/flipturnapps/CassieVrControls/wiki/Troubleshooting).
 
+## Next Steps
+
+For the next step in actual Vive development, see 
+[OpenVR Quick Start](https://github.com/flipturnapps/CassieVrControls/wiki/OpenVR-Quick-Start)
+ after completing this hardware/software setup guide.
