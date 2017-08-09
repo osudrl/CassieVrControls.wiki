@@ -340,13 +340,13 @@ There are different ways to get the current pose of a device depending on what t
 
 #### HMD
 
-HMD stands for head mounted device, and in case it is unclear what exactly is being tracked when talking about the HMD, it is this device: 
+HMD stands for *head mounted device*, and in case it is unclear what exactly is being tracked when talking about the HMD, it is this device: 
 
 ![hmd image](https://www.vrfocus.com/wp-content/uploads/2015/03/vive_1.jpg)
 
-The easiest way to request the current [pose](https://github.com/flipturnapps/CassieVrControls/wiki/OpenVR-Quick-Start#pose) of the HMD is with the `IVRSystem::GetDeviceToAbsoluteTrackingPose()` funtion.
+The easiest way to request the current [pose](https://github.com/flipturnapps/CassieVrControls/wiki/OpenVR-Quick-Start#pose) of the HMD is with the `IVRSystem::GetDeviceToAbsoluteTrackingPose()` function.
 
-On the function's [wiki page](https://github.com/ValveSoftware/openvr/wiki/IVRSystem::GetDeviceToAbsoluteTrackingPose), it is explained that although "device" is general and doesn't specify that it is the HMD's pose that is being retrived, this function returns *"the pose that the tracker thinks that the **HMD** will be in at the specified number of seconds"*
+On the function's [wiki page](https://github.com/ValveSoftware/openvr/wiki/IVRSystem::GetDeviceToAbsoluteTrackingPose), it is explained that although "device" is general and doesn't specify that it is the HMD's pose that is being retrived, this function returns *"the pose that the tracker **thinks that the HMD will be in** at the specified number of seconds"*
 
 ![OpenVR wiki on the HMD call](https://drive.google.com/uc?export=download&id=0B9PdoAmuZj5RemtrVFM3eUdGXzA)
 
