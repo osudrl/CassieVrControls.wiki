@@ -344,7 +344,7 @@ HMD stands for *head mounted device*, and in case it is unclear what exactly is 
 
 ![hmd image](https://www.vrfocus.com/wp-content/uploads/2015/03/vive_1.jpg)
 
-The easiest way to request the current [pose](https://github.com/flipturnapps/CassieVrControls/wiki/OpenVR-Quick-Start#pose) of the HMD is with the `IVRSystem::GetDeviceToAbsoluteTrackingPose()` function.
+The easiest way to request the current [pose](https://github.com/flipturnapps/CassieVrControls/wiki/OpenVR-Quick-Start#pose) of the HMD is with the `IVRSystem::GetDeviceToAbsoluteTrackingPose()` function.  An example of its implementation can be found [here in the tracking example](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/a6753ba7bf77715372a60bcf2bc0232e0d9542e3/LighthouseTracking.cpp#L439).
 
 On the function's [wiki page](https://github.com/ValveSoftware/openvr/wiki/IVRSystem::GetDeviceToAbsoluteTrackingPose), it is explained that although "device" is general and doesn't specify that it is the HMD's pose that is being retrived, this function returns:
 
@@ -379,7 +379,7 @@ In using the Vive for position tracking, `0` has always been used as the second 
 
 #### Device Pose: Controllers
 
-The way to request the current [pose](https://github.com/flipturnapps/CassieVrControls/wiki/OpenVR-Quick-Start#pose) of a controller is with the `GetControllerStateWithPose() function` ([link to its wiki page](https://github.com/ValveSoftware/openvr/wiki/IVRSystem::GetControllerState)).
+The way to request the current [pose](https://github.com/flipturnapps/CassieVrControls/wiki/OpenVR-Quick-Start#pose) of a controller is with the `GetControllerStateWithPose() function` ([link to its wiki page](https://github.com/ValveSoftware/openvr/wiki/IVRSystem::GetControllerState)). Implementation of getting controller poses can be found [here in the Lighthousetracking module](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/a6753ba7bf77715372a60bcf2bc0232e0d9542e3/LighthouseTracking.cpp#L481).
 
 ##### Usage
 
@@ -424,6 +424,10 @@ for (unsigned int id = 0; id < k_unMaxTrackedDeviceCount; id++)  {
 ControllerState structs are used to retrieve analog button data for the controller in question.  They are filled as part of the `GetControllerStateWithPose() function` above and the [Analog Data](https://github.com/flipturnapps/CassieVrControls/wiki/OpenVR-Quick-Start#analog-data) section of this guide covers how to extract the analog data from the struct.
 
 #### Device Pose: Tracker (aka GenericTracker)
+
+This is a Vive Tracker:
+
+<img src="https://www.vive.com/media/filer_public/1d/11/1d11bbe9-5f2d-493e-9d47-ca78ef8c2eea/tracker-s01.png" width="600"> 
 
 As shown in [its implementation](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/e95dd8041511c4e23bfbc0489713777c40bdb0f8/HTC%20Lighthouse%20Tracking%20Example/LighthouseTracking.cpp#L448-L450) in the outdated Lighthousetracking class, the `GetControllerStateWithPose() function` should be used when getting poses for generic trackers in addition to contollers.
 
@@ -471,7 +475,7 @@ for (unsigned int deviceId=0;deviceId<k_unMaxTrackedDeviceCount;deviceId++) {
 	}
 } 
 ```
-###### Copy/Paste Table
+##### Copy/Paste Table
 
 Device | \<VR Class\> | \<Getting Pose\> | \<Arguments\> | Need Device Id? 
 --- | --- | --- | --- | ---
@@ -481,6 +485,8 @@ Tracker | Tracked Device Class _GenericTracker | Get Controller State With Pose(
 
 
 ### The Position Vector
+
+
 
 ### The Rotation Quaternion
 
