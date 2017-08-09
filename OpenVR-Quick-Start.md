@@ -545,6 +545,10 @@ The [iterateAssignIds() function](https://github.com/flipturnapps/OpenVR-Trackin
 
 # Compiling and Linking with OpenVR
 
+```shell
+g++ -L/home/kellark/Documents/openvr/bin/linux64 -I/home/kellark/Documents/openvr -Wl,-rpath,/home/kellark/Documents/openvr/bin/linux64 -Wall -Wextra  -std=c++0x -o build/track *.cpp *.c -lopenvr_api
+```
+
 # A Quick Note on Troubleshooting
 
 If there are problems working with SteamVR or OpenVR, see the [troubleshooting guide](https://github.com/flipturnapps/CassieVrControls/wiki/Troubleshooting).  The problem might have been solved on that page already.
