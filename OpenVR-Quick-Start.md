@@ -338,7 +338,7 @@ The [tracking result](https://github.com/ValveSoftware/openvr/blob/5d0574bf64731
 
 There are different ways to get the current pose of a device depending on what type of device it is.  See [further below for a table](https://github.com/flipturnapps/CassieVrControls/wiki/OpenVR-Quick-Start#tldr-1) if you are looking to quickly copy/paste.
 
-#### HMD
+#### Device Pose: HMD
 
 HMD stands for *head mounted device*, and in case it is unclear what exactly is being tracked when talking about the HMD, it is this device: 
 
@@ -346,7 +346,7 @@ HMD stands for *head mounted device*, and in case it is unclear what exactly is 
 
 The easiest way to request the current [pose](https://github.com/flipturnapps/CassieVrControls/wiki/OpenVR-Quick-Start#pose) of the HMD is with the `IVRSystem::GetDeviceToAbsoluteTrackingPose()` function.
 
-On the function's [wiki page](https://github.com/ValveSoftware/openvr/wiki/IVRSystem::GetDeviceToAbsoluteTrackingPose), it is explained that although "device" is general and doesn't specify that it is the HMD's pose that is being retrived, this function returns *"the pose that the tracker **thinks that the HMD will be in** at the specified number of seconds"*
+On the function's [wiki page](https://github.com/ValveSoftware/openvr/wiki/IVRSystem::GetDeviceToAbsoluteTrackingPose), it is explained that although "device" is general and doesn't specify that it is the HMD's pose that is being retrived, this function returns:
 
 ![OpenVR wiki on the HMD call](https://drive.google.com/uc?export=download&id=0B9PdoAmuZj5RemtrVFM3eUdGXzA)
 
@@ -357,12 +357,10 @@ In practice, requesting the HMD's pose should look like this:
 TrackedDevicePose_t trackedDevicePose;
 vr_pointer->GetDeviceToAbsoluteTrackingPose(
 	TrackingUniverseStanding, 0, &trackedDevicePose, 1);
-// VRSystem()->GetDeviceToAbsoluteTrackingPose should also work
+// VRSystem()->GetDeviceToAbsoluteTrackingPose should work the same
 ```
 
-##### Function Parameters
-
-###### Tracking Universe
+##### Arg0: Tracking Universe
 
 The first argument can be any of the following:
 * TrackingUniverseSeated
@@ -371,7 +369,7 @@ The first argument can be any of the following:
 
 > If using the Vive for position tracking, then `TrackingUniverseStanding` should always be used.
 
-###### Timing
+##### Arg1: Timing
 
 According to wiki page, the second argument is:
 
@@ -379,21 +377,60 @@ According to wiki page, the second argument is:
 
 In using the Vive for position tracking, `0` has always been used as the second argument.
 
-###### Tracked Device Pose Pointer
+##### Arg2: Tracked Device Pose Pointer
 
-Pass a pointer to the trackedDevicePose object as the third argument to "fill" it with the current HMD pose. (`&trackedDevicePose`)
+Pass a pointer to the trackedDevicePose struct as the third argument to "fill" it with the current HMD pose. (`&trackedDevicePose`)
 
-###### The One 
+##### Arg3:  The One 
 
 Pass a `1` as the fourth argument: `uint32_t unTrackedDevicePoseArrayCount`.  From the wiki, it unclear if passing different numbers will return the current pose for that device id (HMD is normally device 1) or if it will fill an array of that size with poses.  
 
 > For simple tracking purposes, make sure the fourth paramater is a `1`.
 
-#### Controllers
+#### Device Pose: Controllers
+
+The way to request the current [pose](https://github.com/flipturnapps/CassieVrControls/wiki/OpenVR-Quick-Start#pose) of a controller is with the `GetControllerStateWithPose()` function ([link to its wiki page](https://github.com/ValveSoftware/openvr/wiki/IVRSystem::GetControllerState)).
+
+##### Usage
+
+In practice, usage should look similar to this:
+
+```c++
+TrackedDevicePose_t trackedDevicePose;
+VRControllerState_t controllerState;
+vr_pointer->GetControllerStateWithPose(
+	TrackingUniverseStanding, deviceId, &controllerState, 
+	sizeof(controllerState), &trackedDevicePose);
+```
+
+##### Arg1: DeviceID
+
+Note that unlike requesting the HMD's pose, it is impossible to get the current pose of a controller without knowing its deviceId.  Unless your code chooses to store the relevant deviceIds as variables in a different function, the controller-pose-getting code could look like this:
+
+```c++
+for (unsigned int id = 0; i < k_unMaxTrackedDeviceCount; i++)  {
+	ETrackedDeviceClass trackedDeviceClass = vr_pointer->GetTrackedDeviceClass(id);
+	if (trackedDeviceClass != ETrackedDeviceClass::TrackedDeviceClass_Controller ||
+		!vr_pointer->IsTrackedDeviceConnected(id))
+		continue;
+
+	//Confirmed that the device in question is a connected controller
+
+	TrackedDevicePose_t trackedDevicePose;
+	VRControllerState_t controllerState;
+	vr_pointer->GetControllerStateWithPose(
+		TrackingUniverseStanding, id, &controllerState, 
+		sizeof(controllerState), &trackedDevicePose);
+
+	//Do things with the TrackedDevicePose_t struct
+} 
+```
 
 ##### Controller States
 
-#### Tracker (aka GenericTracker)
+
+
+#### Device Pose: Tracker (aka GenericTracker)
 
 #### TLDR
 
