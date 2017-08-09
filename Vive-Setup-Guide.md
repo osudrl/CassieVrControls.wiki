@@ -20,6 +20,8 @@ This base station is mounted to a block of wood and only stands about 5 ft. abov
 
 <img src="https://drive.google.com/uc?export=download&id=0B9PdoAmuZj5RWUhiT1BFR1E0Mzg" width="400"> 
 
+<img src="https://drive.google.com/uc?export=download&id=0B9PdoAmuZj5RWUhiT1BFR1E0Mzg" width="400"> 
+
 <br></br>
 
 >Note: each base station needs power and that the power cords are not very long.
