@@ -458,11 +458,14 @@ for (unsigned int deviceId=0;deviceId<k_unMaxTrackedDeviceCount;deviceId++) {
 
 	ETrackedDeviceClass class = 
 		vr_pointer->GetTrackedDeviceClass(id);
+
 	if (!vr_pointer->IsTrackedDeviceConnected(id))
 		continue;
+
 	if (class  == ETrackedDeviceClass::/*<VR Class>*/) {
 		vr_pointer->/*<Getting Pose>*/(/*<Arguments>*/);
-		//perform actions with pose struct
+
+		//perform actions with pose struct (see next section)
 	}
 } 
 ```
