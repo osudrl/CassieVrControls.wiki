@@ -350,6 +350,45 @@ On the function's [wiki page](https://github.com/ValveSoftware/openvr/wiki/IVRSy
 
 ![OpenVR wiki on the HMD call](https://drive.google.com/uc?export=download&id=0B9PdoAmuZj5RemtrVFM3eUdGXzA)
 
+##### Usage
+
+In practice, requesting the HMD's pose should look like this:
+```c++
+TrackedDevicePose_t trackedDevicePose;
+vr_pointer->GetDeviceToAbsoluteTrackingPose(
+	TrackingUniverseStanding, 0, &trackedDevicePose, 1);
+// VRSystem()->GetDeviceToAbsoluteTrackingPose should also work
+```
+
+##### Function Parameters
+
+###### Tracking Universe
+
+The first argument can be any of the following:
+* TrackingUniverseSeated
+* **TrackingUniverseStanding**
+* TrackingUniverseRaw
+
+> If using the Vive for position tracking, then `TrackingUniverseStanding` should always be used.
+
+###### Timing
+
+According to wiki page, the second argument is:
+
+>`float fPredictedSecondsToPhotonsFromNow` - Number of seconds from now to predict poses for. Positive numbers are in the future. **Pass 0 to get the state at the instant the function is called**. See below for details on how to compute a good value here.
+
+In using the Vive for position tracking, `0` has always been used as the second argument.
+
+###### Tracked Device Pose Pointer
+
+Pass a pointer to the trackedDevicePose object as the third argument to "fill" it with the current HMD pose. (`&trackedDevicePose`)
+
+###### The One 
+
+Pass a `1` as the fourth argument: `uint32_t unTrackedDevicePoseArrayCount`.  From the wiki, it unclear if passing different numbers will return the current pose for that device id (HMD is normally device 1) or if it will fill an array of that size with poses.  
+
+> For simple tracking purposes, make sure the fourth paramater is a `1`.
+
 #### Controllers
 
 ##### Controller States
