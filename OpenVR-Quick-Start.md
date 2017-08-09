@@ -448,11 +448,11 @@ trackedDeviceClass != ETrackedDeviceClass::TrackedDeviceClass_GenericTracker
 ```
 #### TLDR
 
-Device | Getting Pose  | ????
+Device | Getting Pose | Arguments
 --- | --- | ---
-HMD | `GetDeviceToAbsoluteTrackingPose(TrackingUniverseStanding, 0, &trackedDevicePose, 1) | $1600
-Controller    | centered      |   $12 
-Tracker       | are neat      |    $1 
+HMD | `GetDeviceToAbsoluteTrackingPose()` | `TrackingUniverseStanding, 0, &trackedDevicePose, 1`
+Controller | `GetControllerStateWithPose()`| `TrackingUniverseStanding, deviceId, &controllerState, sizeof(controllerState), &trackedDevicePose`
+Tracker    | `GetControllerStateWithPose()`| `TrackingUniverseStanding, deviceId, &controllerState, sizeof(controllerState), &trackedDevicePose`
 
 ### The Position Vector
 
