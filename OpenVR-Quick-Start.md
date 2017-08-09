@@ -25,6 +25,8 @@ For each vr method that is in this section, there will be
 * An explaination of how that method/action performs
 * A link to the action in [context](https://github.com/flipturnapps/OpenVR-Tracking-Example)
 
+![OpenVR track example](https://drive.google.com/uc?export=download&id=0B9PdoAmuZj5RZUJRX24wQmRhUGs)
+
 ## Header setup: Namespace and Include statements
 
 ### Namespace
@@ -297,6 +299,8 @@ This guide does not explain in detail how to use Controller States to get analog
 
 ## Poses, Translation Matricies, and Coordinates
 
+
+
 ### Vocablulary
 
 #### Pose
@@ -321,7 +325,11 @@ The [tracking result](https://github.com/ValveSoftware/openvr/blob/5d0574bf64731
 
 ### Accessing a Device's current pose
 
+There are different ways to get the current pose of a device depending on what type of device it is.  See [further below for a table](https://github.com/flipturnapps/CassieVrControls/wiki/OpenVR-Quick-Start#tldr-1) if you are looking to quickly copy/paste.
+
 #### HMD
+
+![OpenVR wiki on the HMD call](https://drive.google.com/uc?export=download&id=0B9PdoAmuZj5RemtrVFM3eUdGXzA)
 
 #### Controllers
 
