@@ -20,8 +20,6 @@ This base station is mounted to a block of wood and only stands about 5 ft. abov
 
 <img src="https://drive.google.com/uc?export=download&id=0B9PdoAmuZj5RTVFBcS1KVFV6RFE" width="400"> 
 
-<img src="https://drive.google.com/uc?export=download&id=0B9PdoAmuZj5RWUhiT1BFR1E0Mzg" width="400"> 
-
 <br></br>
 
 >Note: each base station needs power and that the power cords are not very long.
@@ -70,7 +68,7 @@ sudo apt install nvidia-<num>-dev
 # Install the other required packgages in aptitude
 sudo apt install steam libudev-dev libvulkan-dev libsdl2-dev libglfw3-dev
 
-# Navigate to the development folder
+# Navigate to your development folder and clone OpenVR
 git clone https://github.com/ValveSoftware/openvr.git
 
 # (Optional) Clone the OpenVR Tracking Example Repository to
