@@ -21,7 +21,6 @@ This base station is mounted to a block of wood and only stands about 5 ft. abov
 <img src="https://drive.google.com/uc?export=download&id=0B9PdoAmuZj5RTVFBcS1KVFV6RFE" width="400"> 
 
 
-<img src="https://drive.google.com/uc?export=download&id=0B9PdoAmuZj5RWUhiT1BFR1E0Mzg" width="400"> 
 
 <br></br>
 
