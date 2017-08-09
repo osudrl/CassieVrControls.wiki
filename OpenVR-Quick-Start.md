@@ -506,9 +506,41 @@ See the [GetRotation() implementation](https://github.com/flipturnapps/OpenVR-Tr
 
 I am still working to determine how is best to extract the rotational data from the translation matrix, but it may be the GetRotation() function returns a proper rotation quaternion and no further work needs to be done.
 
-## Haptic Feedback (Controller Vibration)z
+## Haptic Feedback (Controller Vibration)
+
+To trigger vibration on a controller, this method needs to be called every frame while the vibration should continue.
+
+```c++
+//To be called every frame of the application
+vr_system->TriggerHapticPulse(controllerDeviceId, 0, strength);
+```
+
+The "strength" argument is an integer in the range [0-3999].  If this function is not called every frame, the vibration won't work at all.
+
+This snippet shows how vibrating conrollers might look:
+
+```c++
+int leftId =  functionToGetLeftHandControllerDeviceId();
+int rightId = functionToGetRightHandControllerDeviceId();
+while (true) {
+	PollAndProcessVREvent();
+	GetAndActOnDevicePoses();
+	if(shouldvibrate) {
+		vr_system->TriggerHapticPulse(leftId, 0, 400);
+		vr_system->TriggerHapticPulse(rightId, 0, 400);
+	}
+	sleep(5);
+}
+
+See the block that [controlls controller vibration](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/a6753ba7bf77715372a60bcf2bc0232e0d9542e3/LighthouseTracking.cpp#L513-L524) in the tracking example for more usage of haptic feedback.
 
 ## More on OpenVR Device Ids
+
+The device ids in the OpenVR system aren't guaranteed to referenced to any particular device.  Often times, `0` is the id for the HMD, `1` and `2` are the base stations, and `3` and `4` are the controllers.
+
+However, those device/id parings aren't guaranteed so it is not robust to "hard code" ids in code trying to work with particular devices.
+
+The [iterateAssignIds() function](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/a6753ba7bf77715372a60bcf2bc0232e0d9542e3/LighthouseTracking.cpp#L314-L382) in the tracking example loops through all sixteen possible device ids to store the given device id for the HMD, controllers and trackers.
 
 # Compiling and Linking with OpenVR
 
