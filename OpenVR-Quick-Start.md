@@ -450,9 +450,9 @@ trackedDeviceClass != ETrackedDeviceClass::TrackedDeviceClass_GenericTracker
 
 Device | VR Class | Getting Pose | Arguments | Need Id? 
 --- | --- | --- | --- | ---
-HMD | Tracked Device Class _HMD | GetDeviceToAbsoluteTrackingPose() | TrackingUniverseStanding, 0, &trackedDevicePose, 1 | No
-Controller | Tracked Device Class _Controller | GetControllerStateWithPose()| TrackingUniverseStanding, deviceId, &controllerState, sizeof(controllerState), &trackedDevicePose | Yes
-Tracker | Tracked Device Class _GenericTracker | GetControllerStateWithPose()| TrackingUniverseStanding, deviceId, &controllerState, sizeof(controllerState), &trackedDevicePose | Yes
+HMD | Tracked Device Class _HMD | GetDevice ToAbsoluteTrackingPose() | TrackingUniverseStanding, 0, &trackedDevicePose, 1 | No
+Controller | Tracked Device Class _Controller | GetController StateWithPose()| TrackingUniverseStanding, deviceId, &controllerState, sizeof(controllerState), &trackedDevicePose | Yes
+Tracker | Tracked Device Class _GenericTracker | GetController StateWithPose()| TrackingUniverseStanding, deviceId, &controllerState, sizeof(controllerState), &trackedDevicePose | Yes
 
 ### The Position Vector
 
