@@ -448,8 +448,8 @@ trackedDeviceClass != ETrackedDeviceClass::TrackedDeviceClass_GenericTracker
 ```
 #### TLDR
 
-Device | ETrackedDeviceClass:: | Getting Pose | Arguments | Need Id? 
---- | --- | ---
+Device | ETrackedDeviceClass | Getting Pose | Arguments | Need Id? 
+--- | --- | --- | --- | ---
 HMD | TrackedDeviceClass_HMD | GetDeviceToAbsoluteTrackingPose() | TrackingUniverseStanding, 0, &trackedDevicePose, 1 | No
 Controller | TrackedDeviceClass_Controller | GetControllerStateWithPose()| TrackingUniverseStanding, deviceId, &controllerState, sizeof(controllerState), &trackedDevicePose | Yes
 Tracker | TrackedDeviceClass_GenericTracker | GetControllerStateWithPose()| TrackingUniverseStanding, deviceId, &controllerState, sizeof(controllerState), &trackedDevicePose | Yes
