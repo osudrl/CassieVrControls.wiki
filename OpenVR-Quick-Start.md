@@ -398,7 +398,7 @@ vr_pointer->GetControllerStateWithPose(
 Note that unlike requesting the HMD's pose, it is impossible to get the current pose of a controller without knowing its deviceId.  Unless your code chooses to store the relevant deviceIds as variables in a different function, the controller-pose-getting code could look like this:
 
 ```c++
-for (unsigned int id = 0; i < k_unMaxTrackedDeviceCount; i++)  {
+for (unsigned int id = 0; id < k_unMaxTrackedDeviceCount; id++)  {
 	ETrackedDeviceClass trackedDeviceClass = 
 		vr_pointer->GetTrackedDeviceClass(id);
 	if (trackedDeviceClass != 
@@ -451,7 +451,7 @@ trackedDeviceClass != ETrackedDeviceClass::TrackedDeviceClass_GenericTracker
 If you skipped all the individual cases in this section (HMD, controller, tracker), this simple structure should allow you to get the pose for any of the devices.
 
 ```c++
-for (unsigned int id = 0; i < k_unMaxTrackedDeviceCount; i++)  {
+for (unsigned int deviceId = 0; deviceId < k_unMaxTrackedDeviceCount; deviceId++)  {
 
 	TrackedDevicePose_t trackedDevicePose;
 	VRControllerState_t controllerState;
@@ -460,8 +460,8 @@ for (unsigned int id = 0; i < k_unMaxTrackedDeviceCount; i++)  {
 		vr_pointer->GetTrackedDeviceClass(id);
 	if (!vr_pointer->IsTrackedDeviceConnected(id))
 		continue;
-	if (class  == ETrackedDeviceClass::/*<insert VR class here>*/) {
-		vr_pointer->/*<insert getpose function>*/(/*<insert arguments>*/);
+	if (class  == ETrackedDeviceClass::/*<VR Class>*/) {
+		vr_pointer->/*<Getting Pose>*/(/*<Arguments>*/);
 		//perform actions with pose struct
 	}
 } 
