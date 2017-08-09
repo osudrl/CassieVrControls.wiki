@@ -450,6 +450,8 @@ trackedDeviceClass != ETrackedDeviceClass::TrackedDeviceClass_GenericTracker
 
 If you skipped all the individual cases in this section (HMD, controller, tracker), this simple structure should allow you to get the pose for any of the devices.
 
+Code Snippet:
+
 ```c++
 for (unsigned int deviceId=0;deviceId<k_unMaxTrackedDeviceCount;deviceId++) {
 
@@ -469,6 +471,7 @@ for (unsigned int deviceId=0;deviceId<k_unMaxTrackedDeviceCount;deviceId++) {
 	}
 } 
 ```
+Copy/Paste Table:
 
 Device | \<VR Class\> | \<Getting Pose\> | \<Arguments\> | Need Device Id? 
 --- | --- | --- | --- | ---
