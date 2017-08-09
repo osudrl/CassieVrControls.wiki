@@ -506,8 +506,6 @@ See the [GetRotation() implementation](https://github.com/flipturnapps/OpenVR-Tr
 
 I am still working to determine how is best to extract the rotational data from the translation matrix, but it may be the GetRotation() function returns a proper rotation quaternion and no further work needs to be done.
 
-![bad rotation vpython](https://drive.google.com/uc?export=download&id=0B9PdoAmuZj5RV0RSVU93OGtpYVk)
-
 ## Haptic Feedback (Controller Vibration)z
 
 ## More on OpenVR Device Ids
