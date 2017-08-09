@@ -383,7 +383,7 @@ Pass a pointer to the trackedDevicePose struct as the third argument to "fill" i
 
 ##### Arg3:  The One 
 
-Pass a `1` as the fourth argument: `uint32_t unTrackedDevicePoseArrayCount`.  From the wiki, it unclear if passing different numbers will return the current pose for that device id (HMD is normally device 1) or if it will fill an array of that size with poses.  
+Pass a `1` as the fourth argument: `uint32_t unTrackedDevicePoseArrayCount`.  From the wiki, it unclear if passing different numbers will return the current pose for that device id (HMD is normally device 1) or if it will fill an array of that number of poses.  
 
 > For simple tracking purposes, make sure the fourth paramater is a `1`.
 
@@ -418,6 +418,7 @@ for (unsigned int id = 0; i < k_unMaxTrackedDeviceCount; i++)  {
 
 	//Confirmed that the device in question is a connected controller
 
+	//This is all copied from above:
 	TrackedDevicePose_t trackedDevicePose;
 	VRControllerState_t controllerState;
 	vr_pointer->GetControllerStateWithPose(
@@ -430,10 +431,31 @@ for (unsigned int id = 0; i < k_unMaxTrackedDeviceCount; i++)  {
 
 ##### Controller States
 
-
+ControllerState structs are used to retrieve analog button data for the controller in question.  They are filled as part of the `GetControllerStateWithPose() function` above and the [Analog Data](https://github.com/flipturnapps/CassieVrControls/wiki/OpenVR-Quick-Start#analog-data) section of this guide covers how to extract the analog data from the struct.
 
 #### Device Pose: Tracker (aka GenericTracker)
 
+As shown in [its implementation](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/e95dd8041511c4e23bfbc0489713777c40bdb0f8/HTC%20Lighthouse%20Tracking%20Example/LighthouseTracking.cpp#L448-L450) in the outdated Lighthousetracking class, the `GetControllerStateWithPose() function` should be used when getting poses for generic trackers in addition to contollers.
+
+Obviously, the ControllerState struct doesn't matter for the tracker, but if the tracker deviceId is known, the following snippet will return the tracker's pose.
+
+```c++
+TrackedDevicePose_t trackedDevicePose;
+VRControllerState_t controllerState;
+vr_pointer->GetControllerStateWithPose(
+	TrackingUniverseStanding, deviceId, &controllerState, 
+	sizeof(controllerState), &trackedDevicePose);
+```
+
+And if you are trying to modify the "for loop" snippet above to test for trackers instead of controllers, change
+
+```c++
+trackedDeviceClass != ETrackedDeviceClass::TrackedDeviceClass_Controller
+```
+to
+```c++
+trackedDeviceClass != ETrackedDeviceClass::TrackedDeviceClass_GenericTracker
+```
 #### TLDR
 
 ### The Position Vector
