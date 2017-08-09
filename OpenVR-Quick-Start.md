@@ -545,9 +545,7 @@ The [iterateAssignIds() function](https://github.com/flipturnapps/OpenVR-Trackin
 
 # Compiling and Linking with OpenVR
 
-```shell
-g++ -L/home/kellark/Documents/openvr/bin/linux64 -I/home/kellark/Documents/openvr -Wl,-rpath,/home/kellark/Documents/openvr/bin/linux64 -Wall -Wextra  -std=c++0x -o build/track *.cpp *.c -lopenvr_api
-```
+Linux: `g++ -L/home/kellark/Documents/openvr/bin/linux64 -I/home/kellark/Documents/openvr -Wl,-rpath,/home/kellark/Documents/openvr/bin/linux64 -Wall -Wextra  -std=c++0x -o build/track *.cpp *.c -lopenvr_api` Windows: `g++ -LC:\\Users\\kellark\\Documents\\openvr\\bin\\win64 -IC:\\Users\\kellark\\Documents\\openvr -Wl,-rpath,C:\\Users\\kellark\\Documents\\openvr\\bin\\win64 -Wall -Wextra  -std=c++0x -o build/track *.cpp *.c -lopenvr_api`
 
 # A Quick Note on Troubleshooting
 
