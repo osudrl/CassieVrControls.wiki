@@ -448,11 +448,36 @@ trackedDeviceClass != ETrackedDeviceClass::TrackedDeviceClass_GenericTracker
 ```
 #### TLDR
 
-Device | VR Class | Getting Pose | Arguments | Need Id? 
+If you skipped all the individual cases in this section (HMD, controller, tracker), this simple structure should allow you to get the pose for any of the devices.
+
+```c++
+for (unsigned int id = 0; i < k_unMaxTrackedDeviceCount; i++)  {
+	ETrackedDeviceClass trackedDeviceClass = 
+		vr_pointer->GetTrackedDeviceClass(id);
+	if (trackedDeviceClass != 
+			ETrackedDeviceClass::/*<insert VR class here>*/ ||
+		!vr_pointer->IsTrackedDeviceConnected(id))
+		continue;
+
+	//Confirmed that the device in question is a connected controller
+
+	//This is all copied from above:
+	TrackedDevicePose_t trackedDevicePose;
+	VRControllerState_t controllerState;
+	vr_pointer->GetControllerStateWithPose(
+		TrackingUniverseStanding, id, &controllerState, 
+		sizeof(controllerState), &trackedDevicePose);
+
+	//Do things with the TrackedDevicePose_t struct
+} 
+```
+
+Device | VR Class | Getting Pose | Arguments | Need Device Id? 
 --- | --- | --- | --- | ---
 HMD | Tracked Device Class _HMD | Get Device To Absolute Tracking Pose() | TrackingUniverseStanding, 0, &trackedDevicePose, 1 | No
 Controller | Tracked Device Class _Controller | Get Controller State With Pose()| TrackingUniverseStanding, deviceId, &controllerState, sizeof(controllerState), &trackedDevicePose | Yes
 Tracker | Tracked Device Class _GenericTracker | Get Controller State With Pose()| TrackingUniverseStanding, deviceId, &controllerState, sizeof(controllerState), &trackedDevicePose | Yes
+
 
 ### The Position Vector
 
