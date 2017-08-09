@@ -377,16 +377,6 @@ According to wiki page, the second argument is:
 
 In using the Vive for position tracking, `0` has always been used as the second argument.
 
-##### Arg2: Tracked Device Pose Pointer
-
-Pass a pointer to the trackedDevicePose struct as the third argument to "fill" it with the current HMD pose. (`&trackedDevicePose`)
-
-##### Arg3:  The One 
-
-Pass a `1` as the fourth argument: `uint32_t unTrackedDevicePoseArrayCount`.  From the wiki, it unclear if passing different numbers will return the current pose for that device id (HMD is normally device 1) or if it will fill an array of that number of poses.  
-
-> For simple tracking purposes, make sure the fourth paramater is a `1`.
-
 #### Device Pose: Controllers
 
 The way to request the current [pose](https://github.com/flipturnapps/CassieVrControls/wiki/OpenVR-Quick-Start#pose) of a controller is with the `GetControllerStateWithPose() function` ([link to its wiki page](https://github.com/ValveSoftware/openvr/wiki/IVRSystem::GetControllerState)).
@@ -457,6 +447,12 @@ to
 trackedDeviceClass != ETrackedDeviceClass::TrackedDeviceClass_GenericTracker
 ```
 #### TLDR
+
+Device | Getting Pose  | ????
+--- | --- | ---
+HMD | `GetDeviceToAbsoluteTrackingPose(TrackingUniverseStanding, 0, &trackedDevicePose, 1) | $1600
+Controller    | centered      |   $12 
+Tracker       | are neat      |    $1 
 
 ### The Position Vector
 
