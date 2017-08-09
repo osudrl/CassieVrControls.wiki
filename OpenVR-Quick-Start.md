@@ -427,7 +427,7 @@ ControllerState structs are used to retrieve analog button data for the controll
 
 This is a Vive Tracker:
 
-<img src="https://www.vive.com/media/filer_public/1d/11/1d11bbe9-5f2d-493e-9d47-ca78ef8c2eea/tracker-s01.png" width="600"> 
+<img src="https://www.vive.com/media/filer_public/1d/11/1d11bbe9-5f2d-493e-9d47-ca78ef8c2eea/tracker-s01.png" width="400"> 
 
 As shown in [its implementation](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/e95dd8041511c4e23bfbc0489713777c40bdb0f8/HTC%20Lighthouse%20Tracking%20Example/LighthouseTracking.cpp#L448-L450) in the outdated Lighthousetracking class, the `GetControllerStateWithPose() function` should be used when getting poses for generic trackers in addition to contollers.
 
@@ -450,7 +450,7 @@ to
 ```c++
 trackedDeviceClass != ETrackedDeviceClass::TrackedDeviceClass_GenericTracker
 ```
-#### TLDR
+#### Getting Poses: TLDR
 
 If you skipped all the individual cases in this section (HMD, controller, tracker), this simple structure should allow you to get the pose for any of the devices.  Use the table below to copy and paste the right pieces into the snippet.
 
