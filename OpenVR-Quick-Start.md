@@ -531,6 +531,7 @@ while (true) {
 	}
 	sleep(5);
 }
+```
 
 See the block that [controlls controller vibration](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/a6753ba7bf77715372a60bcf2bc0232e0d9542e3/LighthouseTracking.cpp#L513-L524) in the tracking example for more usage of haptic feedback.
 
