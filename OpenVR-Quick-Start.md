@@ -23,7 +23,7 @@ The setup process is covered in detail in the
 For each vr method that is in this section, there will be 
 * One or more code snippets showing how to make that call
 * An explaination of how that method/action performs
-* A link to the action being used in the context of my [OpenVR Tracking Example](https://github.com/flipturnapps/OpenVR-Tracking-Example)
+* A link to the action in [context](https://github.com/flipturnapps/OpenVR-Tracking-Example)
 
 ## Header setup: Namespace and Include statements
 
@@ -123,7 +123,7 @@ void RunProcedure()
 	//Output tracking data or do other things
 }
 ```
-Where `//Process the VREvent` could be a `switch` block
+Where `//Process the VREvent` could be a `switccking [destructor](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/4bf864da6de4d2d55880a1496a867f998aad4057/LighthouseTracking.cpp#L6-L15) in the tracking eh` block
 
 ```c++
 switch(event.eventType)
@@ -295,13 +295,15 @@ Accesssing the pose for a given device (HMD, controller, tracker) is described l
 #### Tranformation Matrix
 A [tranformation matrix](http://www.euclideanspace.com/maths/geometry/affine/matrix4x4/) conatins the position and rotation information about the device when the [pose](https://github.com/ValveSoftware/openvr/blob/5d0574bf6473130d25dd296ad30206ccd148590b/headers/openvr.h#L180-L191) was captured and is [returned](https://github.com/ValveSoftware/openvr/blob/5d0574bf6473130d25dd296ad30206ccd148590b/headers/openvr.h#L41-L45) by `pose.mDeviceToAbsoluteTracking`.
 
+![transformation matrix](http://www.songho.ca/opengl/files/gl_anglestoaxes01.png)
+
 It is not necessesary to know how to use transformation matricies to work with vive physics and tracking, especially if only working with position.  Code to extract position from the transformation matrix can be found further down in this section.
 
 #### Tracking Result
 The [tracking result](https://github.com/ValveSoftware/openvr/blob/5d0574bf6473130d25dd296ad30206ccd148590b/headers/openvr.h#L135-L144) of a pose describes any considerations or issues with that pose.  It say if the device is out of the range of the base stations or is tracking properly.  It can be accessed by `pose.eTrackingResult`.
 
 #### Pose Validity
-Pose validity is a boolean that is accessed by `pose.bPoseIsValid`.  It can be used in conjunction or instead of the Tracking Result to determine whether the pose's coordinates will be legitimate.  If it is `false`, the device is out of range of the base stations or is not functioning properly and tracking data cannot be extracted for that device until the problem is resolved.
+[Pose validity](https://github.com/ValveSoftware/openvr/blob/5d0574bf6473130d25dd296ad30206ccd148590b/headers/openvr.h#L186) is a boolean that is accessed by `pose.bPoseIsValid`.  It can be used in conjunction or instead of the Tracking Result to determine whether the pose's coordinates will be legitimate.  If it is `false`, the device is out of range of the base stations or is not functioning properly and tracking data cannot be extracted for that device until the problem is resolved.
 
 
 
