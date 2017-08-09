@@ -389,7 +389,7 @@ Pass a `1` as the fourth argument: `uint32_t unTrackedDevicePoseArrayCount`.  Fr
 
 #### Device Pose: Controllers
 
-The way to request the current [pose](https://github.com/flipturnapps/CassieVrControls/wiki/OpenVR-Quick-Start#pose) of a controller is with the `GetControllerStateWithPose()` function ([link to its wiki page](https://github.com/ValveSoftware/openvr/wiki/IVRSystem::GetControllerState)).
+The way to request the current [pose](https://github.com/flipturnapps/CassieVrControls/wiki/OpenVR-Quick-Start#pose) of a controller is with the `GetControllerStateWithPose() function` ([link to its wiki page](https://github.com/ValveSoftware/openvr/wiki/IVRSystem::GetControllerState)).
 
 ##### Usage
 
@@ -409,8 +409,10 @@ Note that unlike requesting the HMD's pose, it is impossible to get the current 
 
 ```c++
 for (unsigned int id = 0; i < k_unMaxTrackedDeviceCount; i++)  {
-	ETrackedDeviceClass trackedDeviceClass = vr_pointer->GetTrackedDeviceClass(id);
-	if (trackedDeviceClass != ETrackedDeviceClass::TrackedDeviceClass_Controller ||
+	ETrackedDeviceClass trackedDeviceClass = 
+		vr_pointer->GetTrackedDeviceClass(id);
+	if (trackedDeviceClass != 
+			ETrackedDeviceClass::TrackedDeviceClass_Controller ||
 		!vr_pointer->IsTrackedDeviceConnected(id))
 		continue;
 
