@@ -470,7 +470,7 @@ for (unsigned int deviceId=0;deviceId<k_unMaxTrackedDeviceCount;deviceId++) {
 } 
 ```
 
-Device | <VR Class> | <Getting Pose> | <Arguments> | Need Device Id? 
+Device | \<VR Class\> | \<Getting Pose\> | \<Arguments\> | Need Device Id? 
 --- | --- | --- | --- | ---
 HMD | Tracked Device Class _HMD | Get Device To Absolute Tracking Pose() | TrackingUniverseStanding, 0, &trackedDevicePose, 1 | No
 Controller | Tracked Device Class _Controller | Get Controller State With Pose()| TrackingUniverseStanding, deviceId, &controllerState, sizeof(controllerState), &trackedDevicePose | Yes
