@@ -20,12 +20,23 @@ The setup process is covered in detail in the
 
 # Essential VR Namespace Calls
 
+A rough diagram of the simple VR objects and their organizational structures.  All of this should be covered down below.
+
+![rough diagram](https://drive.google.com/uc?export=download&id=0B9PdoAmuZj5RUjN5VFZqcmVPcFk)
+
 For each vr method that is in this section, there will be 
 * One or more code snippets showing how to make that call
 * An explaination of how that method/action performs
-* A link to the action in [context](https://github.com/flipturnapps/OpenVR-Tracking-Example)
+* A link to the action in the [context of my tracking example](https://github.com/flipturnapps/OpenVR-Tracking-Example)
+
+Here are a few more general resources that can help in learning to use OpenVR:
+* Valve's [OpenVR wiki](https://github.com/ValveSoftware/openvr/wiki) - I would recommend using the search bar within the wiki.
+* The [openvr.h header](https://github.com/ValveSoftware/openvr/blob/master/headers/openvr.h) file
+* My [OpenVR tracking example](https://github.com/flipturnapps/OpenVR-Tracking-Example), specifically [Lighthousetracking.cpp](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/master/LighthouseTracking.cpp)
+* The [Omnifinity OpenVR tracking example](https://github.com/Omnifinity/OpenVR-Tracking-Example) (Windows only)
 
 ![OpenVR track example](https://drive.google.com/uc?export=download&id=0B9PdoAmuZj5RZUJRX24wQmRhUGs)
+
 
 ## Header setup: Namespace and Include statements
 
@@ -58,7 +69,7 @@ The same thing is done in the
 [OpenVR Tracking Example](https://github.com/flipturnapps/OpenVR-Tracking-Example)
  that I have been working on.
 
-## Initialization
+## Initialization - VR_Init()
 
 Before the VRSystem can be used, the system first needs to be initialized.  The following snippet will initialize the VR System and check/print any errors that occur.
 ```c++
@@ -82,7 +93,7 @@ In the `VRInit` line, `vr_pointer` is declared as a global variable in the heade
 
 The VRInit call is can be found in Lighthousetracking.cpp's [constructor](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/4bf864da6de4d2d55880a1496a867f998aad4057/LighthouseTracking.cpp#L27-L51).
 
-## Shutdown
+## Shutdown - VR_Shutdown()
 
 Technically, the only thing thats needed to shutdown the VR system/application is calling `VR_Shutdown()`, but in a larger application, this small function may be more helpful.
 
