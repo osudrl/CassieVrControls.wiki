@@ -18,7 +18,7 @@ According to SteamVR software and the [pre-installation guide](https://support.s
 
 This base station is mounted to a block of wood and only stands about 5 ft. above the floor.  It has been working for testing purposes, but starts having issues when someone stands in between the two lighthouses and blocks "optical sync" communication between the two.
 
-<img src="https://drive.google.com/uc?export=download&id=0B9PdoAmuZj5RWUhiT1BFR1E0Mzg" width="400"> 
+<img src="https://drive.google.com/uc?export=download&id=0B9PdoAmuZj5RTVFBcS1KVFV6RFE" width="400"> 
 
 <img src="https://drive.google.com/uc?export=download&id=0B9PdoAmuZj5RWUhiT1BFR1E0Mzg" width="400"> 
 
