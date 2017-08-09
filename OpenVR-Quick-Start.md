@@ -171,7 +171,7 @@ method polls for events and calls
 [ProcessVREvent](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/4bf864da6de4d2d55880a1496a867f998aad4057/LighthouseTracking.cpp#L84-L177) 
 to print the event data and determine if the application needs to shutdown (returns `false`).
 
-## Button Events
+## Button Events and States
 
 ### The Button Event Types
 The button events are:
@@ -283,6 +283,23 @@ switch( event.data.controller.button ) {
 
 The [tracking example](https://github.com/flipturnapps/OpenVR-Tracking-Example) tests and executes on button events in the [dealWithButtonEvent method](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/4bf864da6de4d2d55880a1496a867f998aad4057/LighthouseTracking.cpp#L183-L275).  
 
+### Testing Button States
+
+If waiting for button events and storing the states of the controller's buttons yourself based on presed/unpressed events to be used somewhere else in your code is necessesary, it may be easier to use the [ControllerState struct](https://github.com/ValveSoftware/openvr/blob/5d0574bf6473130d25dd296ad30206ccd148590b/headers/openvr.h#L889-L908) at that point in your code.
+
+The ControllerState struct holds analog and real time button data like:
+* What percent of the way is the trigger pressed down right now? (Analog data)
+* Is the ApplicationMenu button down right now?* 
+* Where on the touchpad is the user's finger?
+
+>\*I'm not certain digital states of buttons is in the ControllerData struct, and if this note is still here, it is recommended to keep track of their digial states yourself by processing button events (shown above)
+
+This guide does not explain in detail how to use Controller States to get analog data from buttons at this time, but the following resources should be sufficient:
+
+* Getting the ControllerState struct for the controller in question
+* [Testing for the proper axes ids for the trigger and touchpad](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/a6753ba7bf77715372a60bcf2bc0232e0d9542e3/LighthouseTracking.cpp#L358-L367)
+* [Using the ControllerState struct and axis id to get analog button data](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/a6753ba7bf77715372a60bcf2bc0232e0d9542e3/LighthouseTracking.cpp#L501-L507)
+
 ## Poses, Translation Matricies, and Coordinates
 
 ### Vocablulary
@@ -290,14 +307,14 @@ The [tracking example](https://github.com/flipturnapps/OpenVR-Tracking-Example) 
 #### Pose
 A [pose](https://github.com/ValveSoftware/openvr/blob/5d0574bf6473130d25dd296ad30206ccd148590b/headers/openvr.h#L180-L191) is the struct that is returned the VR system that contains physics information about the device in question (position, rotation, velocity, angular velocity) as well as the "tracking result", "validity", and whether the device was connected when the pose was captured.
 
-Accesssing the pose for a given device (HMD, controller, tracker) is described later in this section.
+Accesssing the pose for a given device (HMD, controller, tracker) is described [later in this section](https://github.com/flipturnapps/CassieVrControls/wiki/OpenVR-Quick-Start#accessing-a-devices-current-pose).
 
 #### Tranformation Matrix
 A [tranformation matrix](http://www.euclideanspace.com/maths/geometry/affine/matrix4x4/) conatins the position and rotation information about the device when the [pose](https://github.com/ValveSoftware/openvr/blob/5d0574bf6473130d25dd296ad30206ccd148590b/headers/openvr.h#L180-L191) was captured and is [returned](https://github.com/ValveSoftware/openvr/blob/5d0574bf6473130d25dd296ad30206ccd148590b/headers/openvr.h#L41-L45) by `pose.mDeviceToAbsoluteTracking`.
 
 ![transformation matrix](http://www.songho.ca/opengl/files/gl_anglestoaxes01.png)
 
-It is not necessesary to know how to use transformation matricies to work with vive physics and tracking, especially if only working with position.  Code to extract position from the transformation matrix can be found further down in this section.
+It is not necessesary to know how to use transformation matricies to work with vive physics and tracking, especially if only working with position.  Code to extract position from the transformation matrix can be found [further down](https://github.com/flipturnapps/CassieVrControls/wiki/OpenVR-Quick-Start#the-position-vector) in this section.
 
 #### Tracking Result
 The [tracking result](https://github.com/ValveSoftware/openvr/blob/5d0574bf6473130d25dd296ad30206ccd148590b/headers/openvr.h#L135-L144) of a pose describes any considerations or issues with that pose.  It say if the device is out of the range of the base stations or is tracking properly.  It can be accessed by `pose.eTrackingResult`.
@@ -313,6 +330,8 @@ The [tracking result](https://github.com/ValveSoftware/openvr/blob/5d0574bf64731
 
 #### Controllers
 
+##### Controller States
+
 #### Tracker (aka GenericTracker)
 
 #### TLDR
@@ -321,8 +340,6 @@ The [tracking result](https://github.com/ValveSoftware/openvr/blob/5d0574bf64731
 
 ### The Rotation Quaternion
 
-## Using Controller States
-
 ## Haptic Feedback (Controller Vibration)
 
 ## More on OpenVR Device Ids
@@ -330,3 +347,5 @@ The [tracking result](https://github.com/ValveSoftware/openvr/blob/5d0574bf64731
 # Compiling and Linking with OpenVR
 
 # A Quick Note on Troubleshooting
+
+
