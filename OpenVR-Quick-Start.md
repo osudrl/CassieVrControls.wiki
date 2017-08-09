@@ -486,11 +486,29 @@ Tracker | Tracked Device Class _GenericTracker | Get Controller State With Pose(
 
 ### The Position Vector
 
+The positon (translation) vector can be found in the first three rows of the last column of the transformation matrix.
 
+![transformation matrix](http://www.songho.ca/opengl/files/gl_anglestoaxes01.png)
+
+The following code snippet extracts the position vector from the transformation matrix.
+
+```c++
+HmdVector3_t vector;
+vector.v[0] = matrix.m[0][3];
+vector.v[1] = matrix.m[1][3];
+vector.v[2] = matrix.m[2][3];
+```
+> See the [GetPosition() implementation](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/a6753ba7bf77715372a60bcf2bc0232e0d9542e3/LighthouseTracking.cpp#L277-L286) in the tracking example.
 
 ### The Rotation Quaternion
 
-## Haptic Feedback (Controller Vibration)
+See the [GetRotation() implementation](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/e17119b5129a3d77e4054f0fa30401a13daaf1dd/HTC%20Lighthouse%20Tracking%20Example/LighthouseTracking.cpp#L166-L177) from the [Omnifinity tracking example](https://github.com/Omnifinity/OpenVR-Tracking-Example) where [petethor](https://github.com/petethor) outputs a 4D rotation quaternion from the translation matrix.
+
+I am still working to determine how is best to extract the rotational data from the translation matrix, but it may be the GetRotation() function returns a proper rotation quaternion and no further work needs to be done.
+
+![bad rotation vpython](https://drive.google.com/uc?export=download&id=0B9PdoAmuZj5RV0RSVU93OGtpYVk)
+
+## Haptic Feedback (Controller Vibration)z
 
 ## More on OpenVR Device Ids
 
