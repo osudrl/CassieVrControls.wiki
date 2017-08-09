@@ -119,7 +119,8 @@ Polling for VR events allows the application to test/output important events suc
 * The SteamVR menu being opened
 * The connection/disconnection of controllers/other devices.
 
-Polling for a VR event is done with `VR_System()->PollNextEvent(event_pointer, size of event)` and will not block the thread until there is a VR event to process.
+Polling for a VR event is done with `VR_System()->PollNextEvent(event_pointer, size of event)` and will not block the thread even if there is no VR event to process
+ (in that case it will just rethrn `false`).
 
 If there is no VR event to process, `PollNextEvent()` returns `false` and the thread can continue to do other things.
 
@@ -136,7 +137,7 @@ void RunProcedure()
 	//Output tracking data or do other things
 }
 ```
-Where `//Process the VREvent` could be a `switccking [destructor](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/4bf864da6de4d2d55880a1496a867f998aad4057/LighthouseTracking.cpp#L6-L15) in the tracking eh` block
+Where `//Process the VREvent` could be a `switch` block
 
 ```c++
 switch(event.eventType)
@@ -182,7 +183,7 @@ In the tracking example, the
 [RunProcedure](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/4bf864da6de4d2d55880a1496a867f998aad4057/LighthouseTracking.cpp#L62-L82) 
 method polls for events and calls 
 [ProcessVREvent](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/4bf864da6de4d2d55880a1496a867f998aad4057/LighthouseTracking.cpp#L84-L177) 
-to print the event data and determine if the application needs to shutdown (returns `false`).
+to print the event data and determine if the application needs to shutdown (returns `false` if needs to shutdown).
 
 ## Button Events and States
 
@@ -198,11 +199,11 @@ There are two important properties of VREvents when processesing button events:
 * `event.trackedDeviceIndex` provides the index of the device that the event happened with (if applicable).  When processing button events, use the trackedDeviceIndex to confirm that the button event came from one of the controllers and also can be used to determine **if it was the left or right hand controller**.
 * `event.data.controller.button` can be used to test **which button** was pressed.
 
-> The explainations of the above properties reference "presses" because it is easier to explain if pretending that every button event is a press, but the above properties are also used for all four types of button events (press, release, touch, untouch)
+> The explainations of the above properties reference "button presses" because it is easier to explain, but the above properties are used for all four types of button events (press, release, touch, untouch)
 
 ### Left or Right?
 
-Unless the deviceIds of the controllers are stored in a variable somewhere in your program (like is done in the tracking example), it needs to be determined if it was on the **left or right controller** that the button was pressed.
+Unless the deviceIds of the controllers are stored as variables somewhere in your program, it needs to be determined if it was on the **left or right controller** that the button was pressed.
 
 ```c++
 ETrackedDeviceClass trackedDeviceClass = 
@@ -215,6 +216,7 @@ ETrackedControllerRole role =
    vr_pointer->GetControllerRoleForTrackedDeviceIndex(event.trackedDeviceIndex);
 if (role == TrackedControllerRole_Invalid)
 	// The controller is probably not visible to a base station.
+	//    Invalid role comes up more often than you might think.
 else if (role == TrackedControllerRole_LeftHand)
 	// Left hand
 else if (role == TrackedControllerRole_RightHand)
@@ -231,17 +233,17 @@ To determine what action should be taken, there are normally three pieces of inf
 
 The **"hand"** test and the list of **event types** are above.  
 
-The buttons that can be tested for  include:
+The list of common buttons to test for include:
 * k_EButton_ApplicationMenu
 * k_EButton_Grip
 * k_EButton_SteamVR_Touchpad
 * k_EButton_SteamVR_Trigger
 
-A full list of buttons that the button event code can test for can be found in the EVRButtonId enum [declaration](https://github.com/ValveSoftware/openvr/blob/5d0574bf6473130d25dd296ad30206ccd148590b/headers/openvr.h#L612-L638) in the openvr header.
+A full list of buttons that the button event code can test for can be found in the [EVRButtonId enum declaration](https://github.com/ValveSoftware/openvr/blob/5d0574bf6473130d25dd296ad30206ccd148590b/headers/openvr.h#L612-L638) in the openvr header.
 
 ![buttons diagram](https://drive.google.com/uc?export=download&id=0B9PdoAmuZj5RTnE1QXE2ZlFZd3c)
 
-Organizing the action your code will take based on the button and event type could be organized like this:
+Organizing the action your code could be organized like this:
 
 ```c++
 switch( event.data.controller.button ) {
@@ -294,7 +296,7 @@ switch( event.data.controller.button ) {
 
 ```
 
-The [tracking example](https://github.com/flipturnapps/OpenVR-Tracking-Example) tests and executes on button events in the [dealWithButtonEvent method](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/4bf864da6de4d2d55880a1496a867f998aad4057/LighthouseTracking.cpp#L183-L275).  
+The [tracking example](https://github.com/flipturnapps/OpenVR-Tracking-Example) processes button events in the [dealWithButtonEvent method](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/4bf864da6de4d2d55880a1496a867f998aad4057/LighthouseTracking.cpp#L183-L275).  
 
 ### Analog Data
 
@@ -309,8 +311,6 @@ This guide does not explain in detail how to use Controller States to get analog
 * [Using the ControllerState struct and axis id to get analog button data](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/a6753ba7bf77715372a60bcf2bc0232e0d9542e3/LighthouseTracking.cpp#L501-L507)
 
 ## Poses, Translation Matricies, and Coordinates
-
-
 
 ### Vocablulary
 
@@ -339,6 +339,14 @@ The [tracking result](https://github.com/ValveSoftware/openvr/blob/5d0574bf64731
 There are different ways to get the current pose of a device depending on what type of device it is.  See [further below for a table](https://github.com/flipturnapps/CassieVrControls/wiki/OpenVR-Quick-Start#tldr-1) if you are looking to quickly copy/paste.
 
 #### HMD
+
+HMD stands for head mounted device, and in case it is unclear what exactly is being tracked when talking about the HMD, it is this device: 
+
+![hmd image](https://www.vrfocus.com/wp-content/uploads/2015/03/vive_1.jpg)
+
+The easiest way to request the current [pose](https://github.com/flipturnapps/CassieVrControls/wiki/OpenVR-Quick-Start#pose) of the HMD is with the `IVRSystem::GetDeviceToAbsoluteTrackingPose()` funtion.
+
+On the function's [wiki page](https://github.com/ValveSoftware/openvr/wiki/IVRSystem::GetDeviceToAbsoluteTrackingPose), it is explained that although "device" is general and doesn't specify that it is the HMD's pose that is being retrived, this function returns *"the pose that the tracker thinks that the **HMD** will be in at the specified number of seconds"*
 
 ![OpenVR wiki on the HMD call](https://drive.google.com/uc?export=download&id=0B9PdoAmuZj5RemtrVFM3eUdGXzA)
 
