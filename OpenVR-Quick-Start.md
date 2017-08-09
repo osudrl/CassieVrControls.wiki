@@ -1,8 +1,8 @@
 This guide will outline absolute essentials of interfacing with OpenVR to get tracking and other data from the HTC Vive.  The guide will have sections on: 
 * Hardware and software setup
 * Essential VR namespace calls
-* Interpreting OpenVR's output
 * Compiling and linking with OpenVR
+* A quick note on troubleshooting
 
 # Hardware and Software setup
 
@@ -307,5 +307,26 @@ The [tracking result](https://github.com/ValveSoftware/openvr/blob/5d0574bf64731
 #### Pose Validity
 [Pose validity](https://github.com/ValveSoftware/openvr/blob/5d0574bf6473130d25dd296ad30206ccd148590b/headers/openvr.h#L186) is a boolean that is accessed by `pose.bPoseIsValid`.  It can be used in conjunction or instead of the Tracking Result to determine whether the pose's coordinates will be legitimate.  If it is `false`, the device is out of range of the base stations or is not functioning properly and tracking data cannot be extracted for that device until the problem is resolved.
 
+### Accessing a Device's current pose
 
+#### HMD
 
+#### Controllers
+
+#### Tracker (aka GenericTracker)
+
+#### TLDR
+
+### The Position Vector
+
+### The Rotation Quaternion
+
+## Using Controller States
+
+## Haptic Feedback (Controller Vibration)
+
+## More on OpenVR Device Ids
+
+# Compiling and Linking with OpenVR
+
+# A Quick Note on Troubleshooting
