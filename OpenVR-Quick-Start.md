@@ -452,23 +452,18 @@ If you skipped all the individual cases in this section (HMD, controller, tracke
 
 ```c++
 for (unsigned int id = 0; i < k_unMaxTrackedDeviceCount; i++)  {
-	ETrackedDeviceClass trackedDeviceClass = 
-		vr_pointer->GetTrackedDeviceClass(id);
-	if (trackedDeviceClass != 
-			ETrackedDeviceClass::/*<insert VR class here>*/ ||
-		!vr_pointer->IsTrackedDeviceConnected(id))
-		continue;
 
-	//Confirmed that the device in question is a connected controller
-
-	//This is all copied from above:
 	TrackedDevicePose_t trackedDevicePose;
 	VRControllerState_t controllerState;
-	vr_pointer->GetControllerStateWithPose(
-		TrackingUniverseStanding, id, &controllerState, 
-		sizeof(controllerState), &trackedDevicePose);
 
-	//Do things with the TrackedDevicePose_t struct
+	ETrackedDeviceClass class = 
+		vr_pointer->GetTrackedDeviceClass(id);
+	if (!vr_pointer->IsTrackedDeviceConnected(id))
+		continue;
+	if (class  == ETrackedDeviceClass::/*<insert VR class here>*/) {
+		vr_pointer->/*<insert getpose function>*/(/*<insert arguments>*/);
+		//perform actions with pose struct
+	}
 } 
 ```
 
