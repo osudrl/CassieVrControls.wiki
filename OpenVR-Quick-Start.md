@@ -529,7 +529,7 @@ while (true) {
 		vr_system->TriggerHapticPulse(leftId, 0, 400);
 		vr_system->TriggerHapticPulse(rightId, 0, 400);
 	}
-	sleep(5);
+	sleep(1);
 }
 ```
 
@@ -539,7 +539,7 @@ See the block that [controlls controller vibration](https://github.com/flipturna
 
 The device ids in the OpenVR system aren't guaranteed to referenced to any particular device.  Often times, `0` is the id for the HMD, `1` and `2` are the base stations, and `3` and `4` are the controllers.
 
-However, those device/id parings aren't guaranteed so it is not robust to "hard code" ids in code trying to work with particular devices.
+However, those device/id parings aren't guaranteed so it is not robust to "hard code" ids in code that is trying to work with particular devices.
 
 The [iterateAssignIds() function](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/a6753ba7bf77715372a60bcf2bc0232e0d9542e3/LighthouseTracking.cpp#L314-L382) in the tracking example loops through all sixteen possible device ids to store the given device id for the HMD, controllers and trackers.
 
@@ -547,4 +547,4 @@ The [iterateAssignIds() function](https://github.com/flipturnapps/OpenVR-Trackin
 
 # A Quick Note on Troubleshooting
 
-
+If there are problems working with SteamVR or OpenVR, see the [troubleshooting guide](https://github.com/flipturnapps/CassieVrControls/wiki/Troubleshooting).  The problem might have been solved on that page already.
