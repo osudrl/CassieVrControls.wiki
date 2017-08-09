@@ -336,13 +336,13 @@ The [tracking result](https://github.com/ValveSoftware/openvr/blob/5d0574bf64731
 
 ### Accessing a Device's current pose
 
-There are different ways to get the current pose of a device depending on what type of device it is.  See [further below for a table](https://github.com/flipturnapps/CassieVrControls/wiki/OpenVR-Quick-Start#tldr-1) if you are looking to quickly copy/paste.
+There are different ways to get the current pose of a device depending on what type of device it is.  See [further below for a table](https://github.com/flipturnapps/CassieVrControls/wiki/OpenVR-Quick-Start#getting-poses-tldr) if you are looking to quickly copy/paste.
 
 #### Device Pose: HMD
 
 HMD stands for *head mounted device*, and in case it is unclear what exactly is being tracked when talking about the HMD, it is this device: 
 
-![hmd image](https://www.vrfocus.com/wp-content/uploads/2015/03/vive_1.jpg)
+<img src="https://www.vrfocus.com/wp-content/uploads/2015/03/vive_1.jpg" width="400"> 
 
 The easiest way to request the current [pose](https://github.com/flipturnapps/CassieVrControls/wiki/OpenVR-Quick-Start#pose) of the HMD is with the `IVRSystem::GetDeviceToAbsoluteTrackingPose()` function.  An example of its implementation can be found [here in the tracking example](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/a6753ba7bf77715372a60bcf2bc0232e0d9542e3/LighthouseTracking.cpp#L439).
 
