@@ -302,6 +302,8 @@ It is not necessesary to know how to use transformation matricies to work with v
 #### Tracking Result
 The [tracking result](https://github.com/ValveSoftware/openvr/blob/5d0574bf6473130d25dd296ad30206ccd148590b/headers/openvr.h#L135-L144) of a pose describes any considerations or issues with that pose.  It say if the device is out of the range of the base stations or is tracking properly.  It can be accessed by `pose.eTrackingResult`.
 
+![track result](https://drive.google.com/uc?export=download&id=0B9PdoAmuZj5RX2NUeEtyekxjSEE)
+
 #### Pose Validity
 [Pose validity](https://github.com/ValveSoftware/openvr/blob/5d0574bf6473130d25dd296ad30206ccd148590b/headers/openvr.h#L186) is a boolean that is accessed by `pose.bPoseIsValid`.  It can be used in conjunction or instead of the Tracking Result to determine whether the pose's coordinates will be legitimate.  If it is `false`, the device is out of range of the base stations or is not functioning properly and tracking data cannot be extracted for that device until the problem is resolved.
 
