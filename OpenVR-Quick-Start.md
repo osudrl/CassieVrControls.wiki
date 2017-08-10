@@ -545,6 +545,8 @@ The [iterateAssignIds() function](https://github.com/flipturnapps/OpenVR-Trackin
 
 # Compiling and Linking with OpenVR
 
+Compiling with OpenVR and linking to the libraries at runtime is the same as using other libraries in c++, but linking and compiling with external libraries was completely new to me when working with OpenVR.  I have been running the following command for compiling on Linux and Windows respectively.
+
 Linux: `g++ -L/home/kellark/Documents/openvr/bin/linux64 -I/home/kellark/Documents/openvr -Wl,-rpath,/home/kellark/Documents/openvr/bin/linux64 -Wall -Wextra  -std=c++0x -o build/track *.cpp *.c -lopenvr_api` 
 
 Windows: `g++ -LC:\\Users\\kellark\\Documents\\openvr\\bin\\win64 -IC:\\Users\\kellark\\Documents\\openvr -Wl,-rpath,C:\\Users\\kellark\\Documents\\openvr\\bin\\win64 -Wall -Wextra  -std=c++0x -o build/track *.cpp *.c -lopenvr_api`
