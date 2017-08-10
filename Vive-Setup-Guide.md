@@ -45,13 +45,6 @@ On Windows, this is the best way to get up-to-date drivers for Nvidia graphics c
 of the 
 [VR Troubleshooting guide](https://github.com/flipturnapps/CassieVrControls/wiki/Troubleshooting).
 
-Next, [Steam](http://store.steampowered.com/about/) needs to be installed.
-
-![Steam download](https://drive.google.com/uc?export=download&id=0B9PdoAmuZj5RTkhXZlFpVkRKU00)
-
-[Goto](https://github.com/flipturnapps/CassieVrControls/wiki/Vive-Setup-Guide#install-steamvr-both-windows-and-linux) 
-the SteamVR installation step.
-
 ### Software Setup: Linux (on Ubuntu)
 
 Install proper Nvidia development graphics driver and other required packages
@@ -66,7 +59,7 @@ sudo apt update
 sudo apt install nvidia-<num>-dev
 
 # Install the other required packgages in aptitude
-sudo apt install steam libudev-dev libvulkan-dev libsdl2-dev libglfw3-dev
+sudo apt install libudev-dev libvulkan-dev libsdl2-dev libglfw3-dev
 
 # Navigate to your development folder and clone OpenVR
 git clone https://github.com/ValveSoftware/openvr.git
@@ -77,7 +70,14 @@ git clone https://github.com/flipturnapps/OpenVR-Tracking-Example.git
 
 ```
 
-### Install SteamVR (both Windows and Linux)
+### Install Steam and SteamVR (both Windows and Linux)
+
+Next, [Steam](http://store.steampowered.com/about/) needs to be installed.
+
+![Steam download](https://drive.google.com/uc?export=download&id=0B9PdoAmuZj5RTkhXZlFpVkRKU00)
+
+[Goto](https://github.com/flipturnapps/CassieVrControls/wiki/Vive-Setup-Guide#install-steamvr-both-windows-and-linux) 
+the SteamVR installation step.
 
 >SteamVR is only availible as a tool downloadable in the Steam desktop client.
 

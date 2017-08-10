@@ -545,11 +545,24 @@ The [iterateAssignIds() function](https://github.com/flipturnapps/OpenVR-Trackin
 
 # Compiling and Linking with OpenVR
 
-Compiling with OpenVR and linking to the libraries at runtime is the same as using other libraries in c++, but linking and compiling with external libraries was completely new to me when working with OpenVR.  I have been running the following command for compiling on Linux and Windows respectively.
+Compiling with OpenVR and linking to the libraries at runtime is the same as using other libraries in c++, but linking and compiling with external libraries was completely new to me when working with OpenVR.  I have been running the following commands for compiling on Linux and Windows respectively.
 
 Linux: `g++ -L/home/kellark/Documents/openvr/bin/linux64 -I/home/kellark/Documents/openvr -Wl,-rpath,/home/kellark/Documents/openvr/bin/linux64 -Wall -Wextra  -std=c++0x -o build/track *.cpp *.c -lopenvr_api` 
 
 Windows: `g++ -LC:\\Users\\kellark\\Documents\\openvr\\bin\\win64 -IC:\\Users\\kellark\\Documents\\openvr -Wl,-rpath,C:\\Users\\kellark\\Documents\\openvr\\bin\\win64 -Wall -Wextra  -std=c++0x -o build/track *.cpp *.c -lopenvr_api`
+
+The commands look long and monstrous and that is why the tracking example uses a [python script](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/a6753ba7bf77715372a60bcf2bc0232e0d9542e3/build.py) to generate the build command.  Where at [this line](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/a6753ba7bf77715372a60bcf2bc0232e0d9542e3/build.py#L86) the generic compile script is defined.
+
+```python
+comp = 'g++ -L%s -I%s -Wl,-rpath,%s -Wall -Wextra  -std=c++0x -o build/track *.cpp *.c -lopenvr_api' % (openvr_bin,openvr_path,openvr_bin)
+```
+
+Maybe the "compile command" isn't very complicated if compared to a proper `make` configuration, but there are still quite a few important pieces that need to be in the command for the project to compile and link properly.
+
+* -L\<path-to-openvr-bin\> is the option to add to the path of libraries
+* -I\<path-to-openvr-root\> is the option to add to the "include path" when compiling.  When I wrote the tracking example, the include statement was `#include <headers/openvr.h>` so that the openvr.h file would be included given that the compiler had access the the root of the openvr repository.  If instead the path to the "openvr/headers" folder was provided through the `-I` option, then the include statement in the c++ code would be `#include <openvr.h>`.
+* -Wl,-rpath,\<path-to-openvr-bin\> is the option to include in the executable where it should expect the openvr binaries to be **at runtime**.
+* -lopenvr_api essentially tells the compiler/linker what files it should be looking for in the directories provided by -L and -rpath.
 
 # A Quick Note on Troubleshooting
 
