@@ -43,7 +43,7 @@ On Windows, this is the best way to get up-to-date drivers for Nvidia graphics c
 >If your machine has two graphics cards, such as an Intel integrated graphics card for normal operations and a Nvidia high-performace card for rendering games/VR, the "Preferred graphics processor" may need to be changed in a Start Menu application called "Nvidia control panel" as explained in the first 
 [section](https://github.com/flipturnapps/CassieVrControls/wiki/Troubleshooting#problems-like-compositor-not-starting-properly) 
 of the 
-[VR Troubleshooting guide](https://github.com/flipturnapps/CassieVrControls/wiki/Troubleshooting).
+[VR Troubleshooting guide](https://github.com/osudrl/CassieVrControls/wiki/Troubleshooting).
 
 ### Software Setup: Linux (on Ubuntu)
 
