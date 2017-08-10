@@ -14,7 +14,7 @@ Even if grabbing objects and lasers aren't applicable, the first three sections 
 # Problems Troubleshooted
 
 
-For non-Unity specific solutions to Vive issues, see the [Vive troubleshooting guide](https://github.com/flipturnapps/CassieVrConrols/wiki/Vive-Troubleshooting) in this wiki.
+For non-Unity specific solutions to Vive issues, see the [Vive troubleshooting guide](https://github.com/osudrl/CassieVrConrols/wiki/Vive-Troubleshooting) in this wiki.
 
 
 ## *[SOLVED]* Controller models don't show up in Unity game

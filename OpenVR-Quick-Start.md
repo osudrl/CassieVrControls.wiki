@@ -15,27 +15,27 @@ The setup process includes:
 * Cloning openvr from Valve
 
 The setup process is covered in detail in the 
-[Vive Setup Guide](https://github.com/flipturnapps/CassieVrControls/wiki/Vive-Setup-Guide)
+[Vive Setup Guide](https://github.com/osudrl/CassieVrControls/wiki/Vive-Setup-Guide)
  for both Windows and Linux (Ubuntu) operating systems.
 
 # Essential VR Namespace Calls
 
 A rough diagram of the simple VR objects and their organizational structures.  All of this should be covered down below.
 
-![rough diagram](https://drive.google.com/uc?export=download&id=0B9PdoAmuZj5RUjN5VFZqcmVPcFk)
+![rough diagram](http://i.imgur.com/HTIns3z.png)
 
 For each vr method that is in this section, there will be 
 * One or more code snippets showing how to make that call
 * An explaination of how that method/action performs
-* A link to the action in the [context of my tracking example](https://github.com/flipturnapps/OpenVR-Tracking-Example)
+* A link to the action in the [context of my tracking example](https://github.com/osudrl/OpenVR-Tracking-Example)
 
 Here are a few more general resources that can help in learning to use OpenVR:
 * Valve's [OpenVR wiki](https://github.com/ValveSoftware/openvr/wiki) - I would recommend using the search bar within the wiki.
 * The [openvr.h header](https://github.com/ValveSoftware/openvr/blob/master/headers/openvr.h) file
-* My [OpenVR tracking example](https://github.com/flipturnapps/OpenVR-Tracking-Example), specifically [Lighthousetracking.cpp](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/master/LighthouseTracking.cpp)
+* My [OpenVR tracking example](https://github.com/osudrl/OpenVR-Tracking-Example), specifically [Lighthousetracking.cpp](https://github.com/osudrl/OpenVR-Tracking-Example/blob/master/LighthouseTracking.cpp)
 * The [Omnifinity OpenVR tracking example](https://github.com/Omnifinity/OpenVR-Tracking-Example) (Windows only)
 
-![OpenVR track example](https://drive.google.com/uc?export=download&id=0B9PdoAmuZj5RZUJRX24wQmRhUGs)
+![OpenVR track example](http://i.imgur.com/hfLJckt.png)
 
 
 ## Header setup: Namespace and Include statements
@@ -64,9 +64,9 @@ IVRSystem* vr_pointer = NULL;
 ```
 
 The same thing is done in the 
-[first few lines](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/4bf864da6de4d2d55880a1496a867f998aad4057/LighthouseTracking.h#L5-L9)
+[first few lines](https://github.com/osudrl/OpenVR-Tracking-Example/blob/4bf864da6de4d2d55880a1496a867f998aad4057/LighthouseTracking.h#L5-L9)
  of Lighthousetracking.h in the 
-[OpenVR Tracking Example](https://github.com/flipturnapps/OpenVR-Tracking-Example)
+[OpenVR Tracking Example](https://github.com/osudrl/OpenVR-Tracking-Example)
  that I have been working on.
 
 ## Initialization - VR_Init()
@@ -91,7 +91,7 @@ VR_Init takes two arguments, the first is an error pointer and the second is the
 
 In the `VRInit` line, `vr_pointer` is declared as a global variable in the header file for use throughout the application.
 
-The VRInit call is can be found in Lighthousetracking.cpp's [constructor](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/4bf864da6de4d2d55880a1496a867f998aad4057/LighthouseTracking.cpp#L27-L51).
+The VRInit call is can be found in Lighthousetracking.cpp's [constructor](https://github.com/osudrl/OpenVR-Tracking-Example/blob/4bf864da6de4d2d55880a1496a867f998aad4057/LighthouseTracking.cpp#L27-L51).
 
 ## Shutdown - VR_Shutdown()
 
@@ -108,7 +108,7 @@ void Shutdown()
 }
 ```
 
-Shutdown is performed by the Lighthousetracking [destructor](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/4bf864da6de4d2d55880a1496a867f998aad4057/LighthouseTracking.cpp#L6-L15) in the tracking example.
+Shutdown is performed by the Lighthousetracking [destructor](https://github.com/osudrl/OpenVR-Tracking-Example/blob/4bf864da6de4d2d55880a1496a867f998aad4057/LighthouseTracking.cpp#L6-L15) in the tracking example.
 
 ## Processsing Generic VR Events
 
@@ -180,9 +180,9 @@ To see the complete list of VREvents see the
 [openvr header](https://github.com/ValveSoftware/openvr/blob/master/headers/openvr.h).
 
 In the tracking example, the
-[RunProcedure](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/4bf864da6de4d2d55880a1496a867f998aad4057/LighthouseTracking.cpp#L62-L82) 
+[RunProcedure](https://github.com/osudrl/OpenVR-Tracking-Example/blob/4bf864da6de4d2d55880a1496a867f998aad4057/LighthouseTracking.cpp#L62-L82) 
 method polls for events and calls 
-[ProcessVREvent](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/4bf864da6de4d2d55880a1496a867f998aad4057/LighthouseTracking.cpp#L84-L177) 
+[ProcessVREvent](https://github.com/osudrl/OpenVR-Tracking-Example/blob/4bf864da6de4d2d55880a1496a867f998aad4057/LighthouseTracking.cpp#L84-L177) 
 to print the event data and determine if the application needs to shutdown (returns `false` if needs to shutdown).
 
 ## Button Events and States
@@ -241,7 +241,7 @@ The list of common buttons to test for include:
 
 A full list of buttons that the button event code can test for can be found in the [EVRButtonId enum declaration](https://github.com/ValveSoftware/openvr/blob/5d0574bf6473130d25dd296ad30206ccd148590b/headers/openvr.h#L612-L638) in the openvr header.
 
-![buttons diagram](https://drive.google.com/uc?export=download&id=0B9PdoAmuZj5RTnE1QXE2ZlFZd3c)
+![buttons diagram](http://i.imgur.com/T7wFuQl.png)
 
 Organizing the action your code could be organized like this:
 
@@ -296,7 +296,7 @@ switch( event.data.controller.button ) {
 
 ```
 
-The [tracking example](https://github.com/flipturnapps/OpenVR-Tracking-Example) processes button events in the [dealWithButtonEvent method](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/4bf864da6de4d2d55880a1496a867f998aad4057/LighthouseTracking.cpp#L183-L275).  
+The [tracking example](https://github.com/osudrl/OpenVR-Tracking-Example) processes button events in the [dealWithButtonEvent method](https://github.com/osudrl/OpenVR-Tracking-Example/blob/4bf864da6de4d2d55880a1496a867f998aad4057/LighthouseTracking.cpp#L183-L275).  
 
 ### Analog Data
 
@@ -306,9 +306,9 @@ The [ControllerState struct](https://github.com/ValveSoftware/openvr/blob/5d0574
 
 This guide does not explain in detail how to use Controller States to get analog data from buttons at this time, but the following resources should be sufficient:
 
-* [Getting the ControllerState struct for the controller in question](https://github.com/flipturnapps/CassieVrControls/wiki/OpenVR-Quick-Start#controller-states)
-* [Testing for the proper axes ids for the trigger and touchpad](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/a6753ba7bf77715372a60bcf2bc0232e0d9542e3/LighthouseTracking.cpp#L358-L367)
-* [Using the ControllerState struct and axis id to get analog button data](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/a6753ba7bf77715372a60bcf2bc0232e0d9542e3/LighthouseTracking.cpp#L501-L507)
+* [Getting the ControllerState struct for the controller in question](https://github.com/osudrl/CassieVrControls/wiki/OpenVR-Quick-Start#controller-states)
+* [Testing for the proper axes ids for the trigger and touchpad](https://github.com/osudrl/OpenVR-Tracking-Example/blob/a6753ba7bf77715372a60bcf2bc0232e0d9542e3/LighthouseTracking.cpp#L358-L367)
+* [Using the ControllerState struct and axis id to get analog button data](https://github.com/osudrl/OpenVR-Tracking-Example/blob/a6753ba7bf77715372a60bcf2bc0232e0d9542e3/LighthouseTracking.cpp#L501-L507)
 
 ## Poses, Translation Matricies, and Coordinates
 
@@ -317,26 +317,26 @@ This guide does not explain in detail how to use Controller States to get analog
 #### Pose
 A [pose](https://github.com/ValveSoftware/openvr/blob/5d0574bf6473130d25dd296ad30206ccd148590b/headers/openvr.h#L180-L191) is the struct that is returned the VR system that contains physics information about the device in question (position, rotation, velocity, angular velocity) as well as the "tracking result", "validity", and whether the device was connected when the pose was captured.
 
-Accesssing the pose for a given device (HMD, controller, tracker) is described [later in this section](https://github.com/flipturnapps/CassieVrControls/wiki/OpenVR-Quick-Start#accessing-a-devices-current-pose).
+Accesssing the pose for a given device (HMD, controller, tracker) is described [later in this section](https://github.com/osudrl/CassieVrControls/wiki/OpenVR-Quick-Start#accessing-a-devices-current-pose).
 
 #### Tranformation Matrix
 A [tranformation matrix](http://www.euclideanspace.com/maths/geometry/affine/matrix4x4/) conatins the position and rotation information about the device when the [pose](https://github.com/ValveSoftware/openvr/blob/5d0574bf6473130d25dd296ad30206ccd148590b/headers/openvr.h#L180-L191) was captured and is [returned](https://github.com/ValveSoftware/openvr/blob/5d0574bf6473130d25dd296ad30206ccd148590b/headers/openvr.h#L41-L45) by `pose.mDeviceToAbsoluteTracking`.
 
 ![transformation matrix](http://www.songho.ca/opengl/files/gl_anglestoaxes01.png)
 
-It is not necessesary to know how to use transformation matricies to work with vive physics and tracking, especially if only working with position.  Code to extract position from the transformation matrix can be found [further down](https://github.com/flipturnapps/CassieVrControls/wiki/OpenVR-Quick-Start#the-position-vector) in this section.
+It is not necessesary to know how to use transformation matricies to work with vive physics and tracking, especially if only working with position.  Code to extract position from the transformation matrix can be found [further down](https://github.com/osudrl/CassieVrControls/wiki/OpenVR-Quick-Start#the-position-vector) in this section.
 
 #### Tracking Result
 The [tracking result](https://github.com/ValveSoftware/openvr/blob/5d0574bf6473130d25dd296ad30206ccd148590b/headers/openvr.h#L135-L144) of a pose describes any considerations or issues with that pose.  It say if the device is out of the range of the base stations or is tracking properly.  It can be accessed by `pose.eTrackingResult`.
 
-![track result](https://drive.google.com/uc?export=download&id=0B9PdoAmuZj5RX2NUeEtyekxjSEE)
+![track result](http://i.imgur.com/j1FwQsS.png)
 
 #### Pose Validity
 [Pose validity](https://github.com/ValveSoftware/openvr/blob/5d0574bf6473130d25dd296ad30206ccd148590b/headers/openvr.h#L186) is a boolean that is accessed by `pose.bPoseIsValid`.  It can be used in conjunction or instead of the Tracking Result to determine whether the pose's coordinates will be legitimate.  If it is `false`, the device is out of range of the base stations or is not functioning properly and tracking data cannot be extracted for that device until the problem is resolved.
 
 ### Accessing a Device's current pose
 
-There are different ways to get the current pose of a device depending on what type of device it is.  See [further below for a table](https://github.com/flipturnapps/CassieVrControls/wiki/OpenVR-Quick-Start#getting-poses-tldr) if you are looking to quickly copy/paste.
+There are different ways to get the current pose of a device depending on what type of device it is.  See [further below for a table](https://github.com/osudrl/CassieVrControls/wiki/OpenVR-Quick-Start#getting-poses-tldr) if you are looking to quickly copy/paste.
 
 #### Device Pose: HMD
 
@@ -344,11 +344,11 @@ HMD stands for *head mounted device*, and in case it is unclear what exactly is 
 
 <img src="https://www.vrfocus.com/wp-content/uploads/2015/03/vive_1.jpg" width="400"> 
 
-The easiest way to request the current [pose](https://github.com/flipturnapps/CassieVrControls/wiki/OpenVR-Quick-Start#pose) of the HMD is with the `IVRSystem::GetDeviceToAbsoluteTrackingPose()` function.  An example of its implementation can be found [here in the tracking example](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/a6753ba7bf77715372a60bcf2bc0232e0d9542e3/LighthouseTracking.cpp#L439).
+The easiest way to request the current [pose](https://github.com/osudrl/CassieVrControls/wiki/OpenVR-Quick-Start#pose) of the HMD is with the `IVRSystem::GetDeviceToAbsoluteTrackingPose()` function.  An example of its implementation can be found [here in the tracking example](https://github.com/osudrl/OpenVR-Tracking-Example/blob/a6753ba7bf77715372a60bcf2bc0232e0d9542e3/LighthouseTracking.cpp#L439).
 
 On the function's [wiki page](https://github.com/ValveSoftware/openvr/wiki/IVRSystem::GetDeviceToAbsoluteTrackingPose), it is explained that although "device" is general and doesn't specify that it is the HMD's pose that is being retrived, this function returns:
 
-![OpenVR wiki on the HMD call](https://drive.google.com/uc?export=download&id=0B9PdoAmuZj5RemtrVFM3eUdGXzA)
+> The pose that the tracker **thinks that the HMD will be in at the specified number of seconds into the future.
 
 ##### Usage
 
@@ -379,7 +379,7 @@ In using the Vive for position tracking, `0` has always been used as the second 
 
 #### Device Pose: Controllers
 
-The way to request the current [pose](https://github.com/flipturnapps/CassieVrControls/wiki/OpenVR-Quick-Start#pose) of a controller is with the `GetControllerStateWithPose() function` ([link to its wiki page](https://github.com/ValveSoftware/openvr/wiki/IVRSystem::GetControllerState)). Implementation of getting controller poses can be found [here in the Lighthousetracking module](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/a6753ba7bf77715372a60bcf2bc0232e0d9542e3/LighthouseTracking.cpp#L481).
+The way to request the current [pose](https://github.com/osudrl/CassieVrControls/wiki/OpenVR-Quick-Start#pose) of a controller is with the `GetControllerStateWithPose() function` ([link to its wiki page](https://github.com/ValveSoftware/openvr/wiki/IVRSystem::GetControllerState)). Implementation of getting controller poses can be found [here in the Lighthousetracking module](https://github.com/osudrl/OpenVR-Tracking-Example/blob/a6753ba7bf77715372a60bcf2bc0232e0d9542e3/LighthouseTracking.cpp#L481).
 
 ##### Usage
 
@@ -421,7 +421,7 @@ for (unsigned int id = 0; id < k_unMaxTrackedDeviceCount; id++)  {
 
 ##### Controller States
 
-ControllerState structs are used to retrieve analog button data for the controller in question.  They are filled as part of the `GetControllerStateWithPose() function` above and the [Analog Data](https://github.com/flipturnapps/CassieVrControls/wiki/OpenVR-Quick-Start#analog-data) section of this guide covers how to extract the analog data from the struct.
+ControllerState structs are used to retrieve analog button data for the controller in question.  They are filled as part of the `GetControllerStateWithPose() function` above and the [Analog Data](https://github.com/osudrl/CassieVrControls/wiki/OpenVR-Quick-Start#analog-data) section of this guide covers how to extract the analog data from the struct.
 
 #### Device Pose: Tracker (aka GenericTracker)
 
@@ -429,7 +429,7 @@ This is a Vive Tracker:
 
 <img src="https://www.vive.com/media/filer_public/1d/11/1d11bbe9-5f2d-493e-9d47-ca78ef8c2eea/tracker-s01.png" width="400"> 
 
-As shown in [its implementation](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/e95dd8041511c4e23bfbc0489713777c40bdb0f8/HTC%20Lighthouse%20Tracking%20Example/LighthouseTracking.cpp#L448-L450) in the outdated Lighthousetracking class, the `GetControllerStateWithPose() function` should be used when getting poses for generic trackers in addition to contollers.
+As shown in [its implementation](https://github.com/osudrl/OpenVR-Tracking-Example/blob/e95dd8041511c4e23bfbc0489713777c40bdb0f8/HTC%20Lighthouse%20Tracking%20Example/LighthouseTracking.cpp#L448-L450) in the outdated Lighthousetracking class, the `GetControllerStateWithPose() function` should be used when getting poses for generic trackers in addition to contollers.
 
 Obviously, the ControllerState struct doesn't matter for the tracker, but if the tracker deviceId is known, the following snippet will return the tracker's pose.
 
@@ -498,11 +498,11 @@ vector.v[0] = matrix.m[0][3];
 vector.v[1] = matrix.m[1][3];
 vector.v[2] = matrix.m[2][3];
 ```
-> See the [GetPosition() implementation](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/a6753ba7bf77715372a60bcf2bc0232e0d9542e3/LighthouseTracking.cpp#L277-L286) in the tracking example.
+> See the [GetPosition() implementation](https://github.com/osudrl/OpenVR-Tracking-Example/blob/a6753ba7bf77715372a60bcf2bc0232e0d9542e3/LighthouseTracking.cpp#L277-L286) in the tracking example.
 
 ### The Rotation Quaternion
 
-See the [GetRotation() implementation](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/e17119b5129a3d77e4054f0fa30401a13daaf1dd/HTC%20Lighthouse%20Tracking%20Example/LighthouseTracking.cpp#L166-L177) from the [Omnifinity tracking example](https://github.com/Omnifinity/OpenVR-Tracking-Example) where [petethor](https://github.com/petethor) outputs a 4D rotation quaternion from the translation matrix.
+See the [GetRotation() implementation](https://github.com/osudrl/OpenVR-Tracking-Example/blob/e17119b5129a3d77e4054f0fa30401a13daaf1dd/HTC%20Lighthouse%20Tracking%20Example/LighthouseTracking.cpp#L166-L177) from the [Omnifinity tracking example](https://github.com/Omnifinity/OpenVR-Tracking-Example) where [petethor](https://github.com/petethor) outputs a 4D rotation quaternion from the translation matrix.
 
 I am still working to determine how is best to extract the rotational data from the translation matrix, but it may be the GetRotation() function returns a proper rotation quaternion and no further work needs to be done.
 
@@ -533,7 +533,7 @@ while (true) {
 }
 ```
 
-See the block that [controlls controller vibration](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/a6753ba7bf77715372a60bcf2bc0232e0d9542e3/LighthouseTracking.cpp#L513-L524) in the tracking example for more usage of haptic feedback.
+See the block that [controlls controller vibration](https://github.com/osudrl/OpenVR-Tracking-Example/blob/a6753ba7bf77715372a60bcf2bc0232e0d9542e3/LighthouseTracking.cpp#L513-L524) in the tracking example for more usage of haptic feedback.
 
 ## More on OpenVR Device Ids
 
@@ -541,7 +541,7 @@ The device ids in the OpenVR system aren't guaranteed to referenced to any parti
 
 However, those device/id parings aren't guaranteed so it is not robust to "hard code" ids in code that is trying to work with particular devices.
 
-The [iterateAssignIds() function](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/a6753ba7bf77715372a60bcf2bc0232e0d9542e3/LighthouseTracking.cpp#L314-L382) in the tracking example loops through all sixteen possible device ids to store the given device id for the HMD, controllers and trackers.
+The [iterateAssignIds() function](https://github.com/osudrl/OpenVR-Tracking-Example/blob/a6753ba7bf77715372a60bcf2bc0232e0d9542e3/LighthouseTracking.cpp#L314-L382) in the tracking example loops through all sixteen possible device ids to store the given device id for the HMD, controllers and trackers.
 
 # Compiling and Linking with OpenVR
 
@@ -551,7 +551,7 @@ Linux: `g++ -L/home/kellark/Documents/openvr/bin/linux64 -I/home/kellark/Documen
 
 Windows: `g++ -LC:\\Users\\kellark\\Documents\\openvr\\bin\\win64 -IC:\\Users\\kellark\\Documents\\openvr -Wl,-rpath,C:\\Users\\kellark\\Documents\\openvr\\bin\\win64 -Wall -Wextra  -std=c++0x -o build/track *.cpp *.c -lopenvr_api`
 
-The commands look long and monstrous and that is why the tracking example uses a [python script](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/a6753ba7bf77715372a60bcf2bc0232e0d9542e3/build.py) to generate the build command.  Where at [this line](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/a6753ba7bf77715372a60bcf2bc0232e0d9542e3/build.py#L86) the generic compile script is defined.
+The commands look long and monstrous and that is why the tracking example uses a [python script](https://github.com/osudrl/OpenVR-Tracking-Example/blob/a6753ba7bf77715372a60bcf2bc0232e0d9542e3/build.py) to generate the build command.  Where at [this line](https://github.com/osudrl/OpenVR-Tracking-Example/blob/a6753ba7bf77715372a60bcf2bc0232e0d9542e3/build.py#L86) the generic compile script is defined.
 
 ```python
 comp = 'g++ -L%s -I%s -Wl,-rpath,%s -Wall -Wextra  -std=c++0x -o build/track *.cpp *.c -lopenvr_api' % (openvr_bin,openvr_path,openvr_bin)
@@ -566,4 +566,4 @@ Maybe the "compile command" isn't very complicated if compared to a proper `make
 
 # A Quick Note on Troubleshooting
 
-If there are problems working with SteamVR or OpenVR, see the [troubleshooting guide](https://github.com/flipturnapps/CassieVrControls/wiki/Troubleshooting).  The problem might have been solved on that page already.
+If there are problems working with SteamVR or OpenVR, see the [troubleshooting guide](https://github.com/osudrl/CassieVrControls/wiki/Troubleshooting).  The problem might have been solved on that page already.

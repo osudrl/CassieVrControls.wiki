@@ -4,14 +4,14 @@ One way to use Vive tracking is [Valve's OpenVR API](https://github.com/ValveSof
 
 ## Quick Links
 
-* [My Tracking Example Repo](https://github.com/flipturnapps/OpenVR-Tracking-Example)
+* [My Tracking Example Repo](https://github.com/osudrl/OpenVR-Tracking-Example)
 * [openvr SDK](https://github.com/ValveSoftware/openvr)
 * [openvr.h](https://github.com/ValveSoftware/openvr/blob/master/headers/openvr.h)
 * [Valve's openvr wiki](https://github.com/ValveSoftware/openvr/wiki)
 
 ## Interfacing with the Valve's [OpenVR](https://github.com/ValveSoftware/openvr) API directly in C++
 
-[This example](https://github.com/flipturnapps/OpenVR-Tracking-Example) sets up the basic framework for working with OpenVR and runs cross-platform on both Windows and Linux.  Follow the instructions in its [readme file](https://github.com/flipturnapps/OpenVR-Tracking-Example/blob/master/README.md) for instructions in building the example from source and for troubleshooting.
+[This example](https://github.com/osudrl/OpenVR-Tracking-Example) sets up the basic framework for working with OpenVR and runs cross-platform on both Windows and Linux.  Follow the instructions in its [readme file](https://github.com/osudrl/OpenVR-Tracking-Example/blob/master/README.md) for instructions in building the example from source and for troubleshooting.
 
 <img src="http://i.imgur.com/AUSndW8.png" width="400">
 <img src="http://i.imgur.com/QcLUkPC.png" width="400">
@@ -36,4 +36,4 @@ The following pyopenvr issue threads were helpful in getting both pyopenvr and V
 
 # Problems and Troubleshooting
 
-See the [Vive troubleshooting guide](https://github.com/flipturnapps/CassieVrConrols/wiki/Vive-Troubleshooting) in this wiki.
+See the [Vive troubleshooting guide](https://github.com/osudrl/CassieVrConrols/wiki/Vive-Troubleshooting) in this wiki.
