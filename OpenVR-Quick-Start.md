@@ -559,10 +559,10 @@ comp = 'g++ -L%s -I%s -Wl,-rpath,%s -Wall -Wextra  -std=c++0x -o build/track *.c
 
 Maybe the "compile command" isn't very complicated if compared to a proper `make` configuration, but there are still quite a few important pieces that need to be in the command for the project to compile and link properly.
 
-* -L\<path-to-openvr-bin\> is the option to add to the path of libraries
-* -I\<path-to-openvr-root\> is the option to add to the "include path" when compiling.  When I wrote the tracking example, the include statement was `#include <headers/openvr.h>` so that the openvr.h file would be included given that the compiler had access the the root of the openvr repository.  If instead the path to the "openvr/headers" folder was provided through the `-I` option, then the include statement in the c++ code would be `#include <openvr.h>`.
-* -Wl,-rpath,\<path-to-openvr-bin\> is the option to include in the executable where it should expect the openvr binaries to be **at runtime**.
-* -lopenvr_api essentially tells the compiler/linker what files it should be looking for in the directories provided by -L and -rpath.
+* `-L\<path-to-openvr-bin\>` is the option to add to the path of libraries
+* `-I\<path-to-openvr-root\>` is the option to add to the "include path" when compiling.  When I wrote the tracking example, the include statement was `#include <headers/openvr.h>` so that the openvr.h file would be included given that the compiler had access the the root of the openvr repository.  If instead the path to the "openvr/headers" folder was provided through the `-I` option, then the include statement in the c++ code would be `#include <openvr.h>`.
+* `-Wl,-rpath,\<path-to-openvr-bin\> `is the option to include in the executable where it should expect the openvr binaries to be **at runtime**.
+* `-lopenvr_api` essentially tells the compiler/linker what files it should be looking for in the directories provided by -L and -rpath.
 
 # A Quick Note on Troubleshooting
 
