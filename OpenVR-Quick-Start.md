@@ -502,9 +502,10 @@ vector.v[2] = matrix.m[2][3];
 
 ### The Rotation Quaternion
 
-See the [GetRotation() implementation](https://github.com/osudrl/OpenVR-Tracking-Example/blob/e17119b5129a3d77e4054f0fa30401a13daaf1dd/HTC%20Lighthouse%20Tracking%20Example/LighthouseTracking.cpp#L166-L177) from the [Omnifinity tracking example](https://github.com/Omnifinity/OpenVR-Tracking-Example) where [petethor](https://github.com/petethor) outputs a 4D rotation quaternion from the translation matrix.
+See the [GetRotation() implementation](https://github.com/osudrl/OpenVR-Tracking-Example/blob/e17119b5129a3d77e4054f0fa30401a13daaf1dd/HTC%20Lighthouse%20Tracking%20Example/LighthouseTracking.cpp#L166-L177) from the [Omnifinity tracking example](https://github.com/Omnifinity/OpenVR-Tracking-Example) where [petethor](https://github.com/petethor) extracts the rotation quaternion from the translation matrix.
 
-I am still working to determine how is best to extract the rotational data from the translation matrix, but it may be the GetRotation() function returns a proper rotation quaternion and no further work needs to be done.
+The [Game Math Quaternion Basics](http://allenchou.net/2014/04/game-math-quaternion-basics/) page was a great crash course for me on quaternions and their use in games.  For the source file I wrote while practicing the above guide, see [quat.c](https://github.com/osudrl/OpenVR-Tracking-Example/blob/2920722e79760fa87804a7e1b6ded08aa6360298/quat-test/quat.c).
+
 
 ## Haptic Feedback (Controller Vibration)
 
