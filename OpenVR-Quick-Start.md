@@ -506,7 +506,6 @@ See the [GetRotation() implementation](https://github.com/osudrl/OpenVR-Tracking
 
 The [Game Math Quaternion Basics](http://allenchou.net/2014/04/game-math-quaternion-basics/) page was a great crash course for me on quaternions and their use in games.  For the source file I wrote while practicing the above guide, see [quat.c](https://github.com/osudrl/OpenVR-Tracking-Example/blob/2920722e79760fa87804a7e1b6ded08aa6360298/quat-test/quat.c).
 
-
 ## Haptic Feedback (Controller Vibration)
 
 To trigger vibration on a controller, this method needs to be called every frame while the vibration should continue.
@@ -568,3 +567,8 @@ Maybe the "compile command" isn't very complicated if compared to a proper `make
 # A Quick Note on Troubleshooting
 
 If there are problems working with SteamVR or OpenVR, see the [troubleshooting guide](https://github.com/osudrl/CassieVrControls/wiki/Troubleshooting).  The problem might have been solved on that page already.
+
+
+# Feedback
+
+This guide was written by [Kevin Kellar](https://github.com/kkevlar) for Oregon State University's [Dynamic Robotics Laboratory](http://mime.oregonstate.edu/research/drl/).  For issues, comments, or suggestions with this guide, contact [Kevin Kellar](https://github.com/kkevlar) or open an issue.
