@@ -571,4 +571,4 @@ If there are problems working with SteamVR or OpenVR, see the [troubleshooting g
 
 # Feedback
 
-This guide was written by [Kevin Kellar](https://github.com/kkevlar) for Oregon State University's [Dynamic Robotics Laboratory](http://mime.oregonstate.edu/research/drl/).  For issues, comments, or suggestions with this guide, contact [Kevin Kellar](https://github.com/kkevlar) or open an issue.
+This guide was written by [Kevin Kellar](https://github.com/kkevlar) for Oregon State University's [Dynamic Robotics Laboratory](http://mime.oregonstate.edu/research/drl/).  For issues, comments, or suggestions with this guide, contact the developer or open an issue.
